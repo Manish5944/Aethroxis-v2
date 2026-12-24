@@ -45,7 +45,13 @@
 /* View-options dropdown card: labels are short, so a content-sized card reads
    cramped and its width shifts with the locale — hold a stable floor. */
 .viewOptionsMenu {
-  min-width: 200px;
+  min-width: 170px;
+}
+
+.viewOptionsMenu [role="menu"] {
+  top: -4px;
+  bottom: auto;
+  min-width: 185px;
 }
 
 /* Section header: title on the left and trailing actions on the right. */
@@ -67,6 +73,19 @@
 .root:not(.rail) .sectionHeader {
   margin-top: 2px;
   margin-right: -4px;
+}
+
+.root:not(.rail) .sectionHeader .headerActions {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 150ms var(--ds-ease-in-out);
+}
+
+.root:not(.rail) .sectionHeader:hover .headerActions,
+.root:not(.rail) .sectionHeader:focus-within .headerActions,
+.root:not(.rail) .sectionHeader .headerActions:has([aria-expanded="true"]) {
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .sectionToggle {

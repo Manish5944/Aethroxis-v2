@@ -111,11 +111,11 @@ function PanelMoreMenu({ wide, label, hasCustomActions, entries, onOpen, onPinne
           <button type="button" className={css.panelRow} aria-label={label} aria-haspopup="menu" aria-expanded={open}
             onClick={() => { setOpen(value => !value) }}>
             <span className={css.panelGlyph} aria-hidden="true">
-              <svg width={wide ? 16 : 18} height={wide ? 16 : 18} viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                <rect x="2.2" y="2.2" width="5.4" height="5.4" rx="1.4" stroke="currentColor" strokeWidth="1.4" />
-                <rect x="10.4" y="2.2" width="5.4" height="5.4" rx="1.4" stroke="currentColor" strokeWidth="1.4" />
-                <rect x="2.2" y="10.4" width="5.4" height="5.4" rx="1.4" stroke="currentColor" strokeWidth="1.4" />
-                <path d="M13.1 10.2V16M10.2 13.1H16" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
+              <svg width={20} height={20} viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <circle cx="6.2" cy="6.2" r="2.65" stroke="currentColor" strokeWidth="1.45" />
+                <circle cx="13.8" cy="6.2" r="2.65" stroke="currentColor" strokeWidth="1.45" />
+                <circle cx="6.2" cy="13.8" r="2.65" stroke="currentColor" strokeWidth="1.45" />
+                <circle cx="13.8" cy="13.8" r="2.65" stroke="currentColor" strokeWidth="1.45" />
               </svg>
             </span>
             {wide && <span className={clsx(css.panelTitle, css.wide)}>{label}</span>}

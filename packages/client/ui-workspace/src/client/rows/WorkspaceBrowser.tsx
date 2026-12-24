@@ -17,11 +17,10 @@
 import { type CSSProperties, type ReactNode, useEffect, useMemo, useRef, useState } from 'react'
 import clsx from 'clsx'
 import {
-  Button, HoverCardGroup, IconArchiveCheckOutlineRegular, IconArchiveOffOutlineRegular, IconArchiveOutlineRegular,
-  IconChevronRightOutlineRegular, IconChevronsUpDownOutlineRegular, IconClockOutlineRegular,
-  IconFlatListOutlineRegular, IconFolderCloseRegular, IconProjectAddOutlineRegular,
-  IconQueueOutlineRegular, IconSlidersTwoOutlineRegular,
-  IconWorkspaceTreeOutlineRegular, Menu, Modal, Tooltip,
+  Button, HoverCardGroup, IconArchiveOutlineRegular,
+  IconChevronRightOutlineRegular, IconProjectAddOutlineRegular,
+  IconQueueOutlineRegular,
+  Menu, Modal, Tooltip,
 } from '@aethroxis/client-ui-primitives'
 import type {
   SessionListState, SessionSearchResultItem,
@@ -160,19 +159,32 @@ function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrde
       open={open}
       onClose={() => { setOpen(false) }}
       items={[
-        { type: 'label' as const, id: 'group-by', text: t('groupBy.label') },
-        { id: 'workspace', label: t('groupBy.workspace'), icon: <IconFolderCloseRegular /> },
-        { id: 'workspace-tree', label: t('groupBy.workspaceTree'), icon: <IconWorkspaceTreeOutlineRegular /> },
-        { id: 'flat', label: t('groupBy.flat'), icon: <IconFlatListOutlineRegular /> },
-        { type: 'separator' as const, id: 'order-by-separator' },
-        { type: 'label' as const, id: 'order-by', text: t('orderBy.label') },
-        { id: 'manual', label: t('orderBy.manual'), icon: <IconChevronsUpDownOutlineRegular /> },
-        { id: 'updated', label: t('orderBy.updated'), icon: <IconClockOutlineRegular /> },
-        { type: 'separator' as const, id: 'archived-filter-separator' },
-        { type: 'label' as const, id: 'filter-by', text: t('filterBy.label') },
-        { id: 'hide-archived', label: t('viewOptions.hideArchived'), icon: <IconArchiveOffOutlineRegular /> },
-        { id: 'show-archived', label: t('viewOptions.showArchived'), icon: <IconQueueOutlineRegular /> },
-        { id: 'only-archived', label: t('viewOptions.onlyArchived'), icon: <IconArchiveCheckOutlineRegular /> },
+        {
+          id: 'group-by',
+          label: t('groupBy.label'),
+          submenu: [
+            { id: 'workspace', label: t('groupBy.workspace') },
+            { id: 'workspace-tree', label: t('groupBy.workspaceTree') },
+            { id: 'flat', label: t('groupBy.flat') },
+          ],
+        },
+        {
+          id: 'order-by',
+          label: t('orderBy.label'),
+          submenu: [
+            { id: 'manual', label: t('orderBy.manual') },
+            { id: 'updated', label: t('orderBy.updated') },
+          ],
+        },
+        {
+          id: 'filter-by',
+          label: t('filterBy.label'),
+          submenu: [
+            { id: 'hide-archived', label: t('viewOptions.hideArchived') },
+            { id: 'show-archived', label: t('viewOptions.showArchived') },
+            { id: 'only-archived', label: t('viewOptions.onlyArchived') },
+          ],
+        },
       ]}
       selectedIds={[
         groupBy,
@@ -187,7 +199,8 @@ function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrde
         else if (id === 'only-archived') onArchivedFilterPick('only')
         setOpen(false)
       }}
-      align="end"
+      side="right"
+      align="start"
       dense
       listClassName={css.viewOptionsMenu}
       // Portal: the section header clips overflow, so an in-place list would
@@ -199,9 +212,19 @@ function ViewOptionsMenu({ groupBy, orderBy, archivedFilter, onGroupPick, onOrde
             type="button"
             className={clsx(css.iconButton, css.wide)}
             aria-label={t('viewOptions.label')}
+            aria-haspopup="menu"
+            aria-expanded={open}
             onClick={() => { setOpen(v => !v) }}
           >
-            <IconSlidersTwoOutlineRegular />
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path
+                d="M2 3.5H8.5M11 1.75V5.25M11 3.5H14M2 8H5M5 6.25V9.75M7.5 8H14M2 12.5H4.5M7 10.75V14.25M7 12.5H14"
+                stroke="currentColor"
+                strokeWidth="1.35"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
           </button>
         </Tooltip>
       )}
