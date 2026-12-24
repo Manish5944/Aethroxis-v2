@@ -1,0 +1,83 @@
+{
+  "name": "@aethroxis/client-ui-open-in-app",
+  "description": "Web \"Open In...\" controls: the Session-header split button opening the workspace directory in an installed application, and the document preview's default-application controls for one file",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-open-in-app"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-gateway",
+        "@aethroxis/api-remotes",
+        "@aethroxis/api-session-controller",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-shortcuts",
+        "@aethroxis/client-ui-conversation",
+        "@aethroxis/client-ui-layout",
+        "@aethroxis/client-ui-renderer",
+        "@aethroxis/client-ui-session",
+        "@aethroxis/client-ui-sidebar-documentpreview"
+      ],
+      "platform": "web"
+    }
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-gateway": "workspace:*",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/api-session-controller": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-layout": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/client-ui-sidebar-documentpreview": "workspace:*",
+    "@aethroxis/client-ui-sidebar-files": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/host-open-in-app": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "react": "^18.2.0",
+    "@aethroxis/client-ui-deliverables": "workspace:*",
+    "@aethroxis/native-command": "workspace:*",
+    "@aethroxis/client-shortcuts": "workspace:*"
+  }
+}

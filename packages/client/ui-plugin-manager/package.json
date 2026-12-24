@@ -1,0 +1,98 @@
+{
+  "name": "@aethroxis/client-ui-plugin-manager",
+  "description": "Plugin management for the dsh web client: the sidebar Plugins panel installs, enables, disables, retries, and composes installed plugin packages",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-plugin-manager"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./shared": {
+      "types": "./lib/types/shared/platform-integrations-types.d.ts"
+    },
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-remotes",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-layout",
+        "@aethroxis/client-ui-sidebar"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-layout": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-sidebar": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/package-manifest": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "clsx": "^2.1.1",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@aethroxis/util-crypto": "workspace:*",
+    "@aethroxis/client-ui-settings": "workspace:*",
+    "@aethroxis/plugin-manager": "workspace:*",
+    "@aethroxis/client-product-analytics": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "dependencies": {
+    "@aethroxis/mcp-client": "workspace:*",
+    "@aethroxis/storage-domain": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "zod": "4.4.3",
+    "@aethroxis/typert-protocol": "workspace:*"
+  }
+}

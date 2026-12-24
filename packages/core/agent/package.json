@@ -1,0 +1,64 @@
+{
+  "name": "@aethroxis/agent",
+  "description": "Agent interface, registry, initiator scope, and event vocabulary for the Aethroxis",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/core/agent"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/workspace": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "peerDependenciesMeta": {
+    "@aethroxis/workspace": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/typert-registry": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/workspace": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  }
+}

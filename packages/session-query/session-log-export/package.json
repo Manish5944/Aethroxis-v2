@@ -1,0 +1,84 @@
+{
+  "name": "@aethroxis/session-log-export",
+  "description": "Web Session-log export command and shared download dialog",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/session-query/session-log-export"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/session-format": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "fflate": "^0.8.2",
+    "@aethroxis/brand": "workspace:*"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-ui-commands": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-message-feedback": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/commands": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "react": "^18.2.0"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-commands",
+        "@aethroxis/client-ui-conversation",
+        "@aethroxis/client-ui-renderer",
+        "@aethroxis/client-ui-session"
+      ],
+      "platform": "web"
+    }
+  }
+}

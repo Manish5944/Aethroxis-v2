@@ -1,0 +1,65 @@
+{
+  "name": "@aethroxis/tool-subagent-control",
+  "description": "Globally named send_message, interrupt_agent, and list_agents tools over ctx.subagents continuations",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/subagent/tool-subagent-control"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./list-agents": {
+      "types": "./lib/types/list-agents.d.ts",
+      "default": "./lib/types/list-agents.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./list-agents/locale/*.json": "./locale/list-agents/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "locale/list-agents/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/tools": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/subagent-fork-in-process": "workspace:*",
+    "@aethroxis/subagent-spawn-in-process": "workspace:*",
+    "@aethroxis/tools": "workspace:*"
+  },
+  "dependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/util-values": "workspace:*"
+  }
+}

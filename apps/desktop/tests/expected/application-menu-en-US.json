@@ -1,0 +1,24 @@
+[
+  {
+    "label": "Check for Updates…"
+  },
+  {
+    "label": "Manage Aethroxis Command…"
+  },
+  {
+    "role": "hide",
+    "label": "Hide Aethroxis"
+  },
+  {
+    "role": "hideOthers",
+    "label": "Hide Others"
+  },
+  {
+    "role": "unhide",
+    "label": "Show All"
+  },
+  {
+    "role": "quit",
+    "label": "Quit Aethroxis"
+  }
+]

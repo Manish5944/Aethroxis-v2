@@ -1,0 +1,29 @@
+# SDK snapshot-record composition without provider-specific upload metadata.
+
+- id: skill-filesystem
+  name: '@aethroxis/skill-filesystem'
+  config:
+    includeDefaultRoots: false
+
+- id: llm-deepseek
+  name: '@aethroxis/llm-deepseek-api-key'
+  config:
+    thinking: enabled
+    reasoningEffort: max
+
+- id: session-persistence-jsonl
+  name: '@aethroxis/session-persistence-jsonl'
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: !!js "process.env.AETHROXIS_SNAPSHOT === undefined ? 'zstd' : 'none'"
+
+- id: tool-subagent
+  name: '@aethroxis/tool-subagent'
+  config:
+    provider: spawn
+    toolName: subagent
+    maxDepth: 1
+
+- id: session-log-deepseek
+  config:
+    enabled: false

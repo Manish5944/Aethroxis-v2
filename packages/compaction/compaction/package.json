@@ -1,0 +1,52 @@
+{
+  "name": "@aethroxis/compaction",
+  "description": "Abstract compaction service seam (ctx.compaction) for the Aethroxis",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/compaction/compaction"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./checkpoint": {
+      "types": "./lib/types/checkpoint.d.ts",
+      "default": "./lib/types/checkpoint.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/commands": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/commands": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  }
+}

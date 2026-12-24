@@ -1,0 +1,24 @@
+- name: '@aethroxis/llm'
+- name: '@aethroxis/session'
+- name: '@aethroxis/session-projection'
+- name: '@aethroxis/system-prompt'
+- name: '@aethroxis/tools'
+- name: '@aethroxis/agent'
+- name: '@aethroxis/agent-loop'
+  config:
+    agents: []
+- name: '@aethroxis/credentials-local'
+  config:
+    path: {{credentials}}
+    watch: false
+- name: '@aethroxis/llm-deepseek-api-key'
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    baseURL: {{endpoint}}
+    thinking: enabled
+    reasoningEffort: high
+    maxTokens: 256000
+    streamIdleTimeoutMs: 300000
+- name: '@aethroxis/llm-deepseek-account'
+  config:
+    baseURL: {{endpoint}}

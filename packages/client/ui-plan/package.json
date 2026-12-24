@@ -1,0 +1,82 @@
+{
+  "name": "@aethroxis/client-ui-plan",
+  "description": "Plan mode controls, persistent transcript plan cards, and sidebar Markdown previews",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-plan"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-remotes",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-conversation",
+        "@aethroxis/client-ui-sidebar-right",
+        "@aethroxis/client-ui-chat",
+        "@aethroxis/client-ui-user-questions",
+        "@aethroxis/client-resources",
+        "@aethroxis/api-session-controller"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/plan-mode": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "react": "^18.2.0",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/api-session-controller": "workspace:*",
+    "@aethroxis/client-ui-chat": "workspace:*",
+    "@aethroxis/client-ui-sidebar-right": "workspace:*",
+    "@aethroxis/client-ui-user-questions": "workspace:*",
+    "@aethroxis/client-resources": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/util-crypto": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

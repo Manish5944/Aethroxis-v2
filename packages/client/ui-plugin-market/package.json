@@ -1,0 +1,70 @@
+{
+  "name": "@aethroxis/client-ui-plugin-market",
+  "description": "Discover tab of the dsh web Plugins page: browse configured plugin market indexes and install their bundles",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-plugin-market"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-remotes",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-plugin-manager"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-plugin-manager": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/package-manifest": "workspace:*",
+    "@aethroxis/plugin-manager": "workspace:*",
+    "@aethroxis/plugin-market": "workspace:*",
+    "@aethroxis/plugin-market-index": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@testing-library/react": "^16.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

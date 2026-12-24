@@ -1,0 +1,69 @@
+{
+  "name": "@aethroxis/experimental-agent-team",
+  "description": "Implicit-root Agent Teams roster, direct peer messaging, and shared task DAG",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/experimental/agent-team"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client.d.ts",
+      "default": "./lib/types/client.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "zod": "4.4.3"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/subagent": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/subagent-fork-in-process": "workspace:*",
+    "@aethroxis/subagent-spawn-in-process": "workspace:*"
+  }
+}

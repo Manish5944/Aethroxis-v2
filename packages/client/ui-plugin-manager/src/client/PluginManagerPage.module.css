@@ -1,0 +1,3006 @@
+/* Plugin manager page: a centred column with its header, notices, and the package cards. */
+
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 32px;
+  box-sizing: border-box;
+  height: 100%;
+  overflow: auto;
+  /* Inline and bottom insets only: the 28px top inset belongs to the head row
+     (`.pageHead`, `.detailTop`). macOS window dragging is owned by a row's own box,
+     so an inset above that box leaves a top strip no drag region covers. */
+  padding: 0 clamp(24px, 4vw, 48px) 48px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.page > * {
+  width: 100%;
+  max-width: 960px;
+  min-width: 0;
+}
+
+.pageHead {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  box-sizing: border-box;
+  padding-top: 24px;
+}
+
+.pageHeadShowcase {
+  gap: 16px;
+}
+
+.pageHeadRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px 24px;
+  flex-wrap: wrap;
+}
+
+.pageHeadRow .toolbar {
+  gap: 8px;
+  padding-top: 2px;
+}
+
+.headerSearchWrap {
+  position: relative;
+  width: 224px;
+  max-width: 100%;
+  flex: none;
+}
+
+.headerSearchIcon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dsw-alias-label-caption);
+  pointer-events: none;
+}
+
+.headerSearchInput {
+  width: 100%;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 14px 0 34px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.14));
+  background: var(--dsw-alias-bg-surface, transparent);
+  font: inherit;
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+:global([data-theme='dark']) .headerSearchInput {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.headerSearchInput:focus,
+.headerSearchInput:focus-visible {
+  border-color: rgba(0, 0, 0, 0.24);
+  outline: none;
+  box-shadow: none;
+}
+
+:global([data-theme='dark']) .headerSearchInput:focus,
+:global([data-theme='dark']) .headerSearchInput:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.headerSearchInput::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.scopeTabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.scopeTab {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 9999px;
+  corner-shape: round;
+  background: transparent;
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.scopeTab:hover:not([aria-selected='true']) {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.09);
+  color: var(--dsw-alias-label-primary);
+}
+
+:global([data-theme='dark']) .scopeTab:hover:not([aria-selected='true']) {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.scopeTab[aria-selected='true'] {
+  background: rgba(0, 0, 0, 0.06);
+  border-color: rgba(0, 0, 0, 0.12);
+  color: var(--dsw-alias-label-primary);
+}
+
+:global([data-theme='dark']) .scopeTab[aria-selected='true'] {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.18);
+}
+
+.scopeTab:focus {
+  outline: none;
+}
+
+.scopeTab:focus-visible {
+  outline: none;
+}
+
+.scopeEmptyCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px 22px;
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.1));
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-bg-layer-1, rgba(0, 0, 0, 0.015));
+}
+
+.scopeEmptyTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 22px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.scopeEmptyDesc {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+  max-width: 560px;
+}
+
+.scopeEmptyActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* macOS hiddenInset titlebar: the frame's top clearance keeps the head below
+   the window's top strip in both sidebar states so it never jumps, and the head
+   owns the window drag over its own box — clearance included — so this page's
+   top strip drags without a frame band. */
+:global([data-platform='darwin']) .pageHead {
+  padding-top: calc(24px + var(--dsh-frame-top-clearance, 0px));
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 16px;
+}
+
+
+
+.headingArea {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  margin-top: 24px;
+}
+
+.pageHeading {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.pageTitle {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--dsw-alias-label-primary);
+}
+
+.pageSubtitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.searchWrapper {
+  position: relative;
+  width: 100%;
+  margin-top: -14px;
+  margin-bottom: -10px;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dsw-alias-label-caption);
+  pointer-events: none;
+}
+
+.searchInput {
+  width: 100%;
+  box-sizing: border-box;
+  height: 42px;
+  border-radius: 9999px;
+  corner-shape: round;
+  padding: 0 16px 0 42px;
+  font-size: 13.5px;
+  background: transparent;
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.12));
+  color: var(--dsw-alias-label-primary);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.searchInput:focus,
+.searchInput:focus-visible {
+  border-color: rgba(0, 0, 0, 0.24);
+  outline: none;
+  box-shadow: none;
+}
+
+.searchInput::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.toolsSearchWrapper {
+  position: relative;
+  width: 100%;
+  margin-top: 18px;
+  margin-bottom: 24px;
+}
+
+.toolsSearchIcon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dsw-alias-label-caption);
+  pointer-events: none;
+}
+
+.toolsSearchInput {
+  width: 100%;
+  box-sizing: border-box;
+  height: 44px;
+  border-radius: 9999px;
+  corner-shape: round;
+  padding: 0 20px 0 46px;
+  font-size: 13.5px;
+  background: var(--dsw-alias-bg-control, rgba(0, 0, 0, 0.02));
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.12));
+  color: var(--dsw-alias-label-primary);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.toolsSearchInput:focus,
+.toolsSearchInput:focus-visible {
+  border-color: rgba(0, 0, 0, 0.24);
+  outline: none;
+  box-shadow: none;
+}
+
+:global([data-theme='dark']) .toolsSearchInput:focus,
+:global([data-theme='dark']) .toolsSearchInput:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.toolsSearchInput::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.groupDivider {
+  height: 0.5px;
+  width: 100%;
+  margin: 18px 0;
+  background: var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.08));
+}
+
+:global([data-theme='dark']) .groupDivider {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.pageIntro {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.infoButton {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  color: var(--dsw-alias-label-caption);
+}
+
+.toolbar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  white-space: nowrap;
+}
+
+.addMenu {
+  min-width: 190px;
+  width: max-content;
+  max-width: calc(100vw - 48px);
+}
+
+.addMenu [role='menuitem'] {
+  height: 36px;
+  box-sizing: border-box;
+  gap: 8px;
+  padding: 6px 12px;
+}
+
+.addMenuItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  white-space: normal;
+}
+
+.addMenuDescription {
+  display: -webkit-box;
+  max-height: 36px;
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.status,
+.failure p,
+.empty {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.failure {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.statusWithDot {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.groupHead {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.groupTitle {
+  flex: 1;
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+}
+
+.sectionGearButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease, transform 150ms ease;
+}
+
+.sectionGearButton:hover {
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.06));
+}
+
+.sectionGearButton:active {
+  background: var(--dsw-alias-interactive-bg-active, rgba(0, 0, 0, 0.1));
+  transform: scale(0.96);
+}
+
+.sectionGearButton:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.groupMore {
+  flex: none;
+  gap: 4px;
+  padding-inline-end: 0;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: color-mix(in srgb, var(--dsw-alias-label-secondary) 60%, var(--dsw-alias-label-tertiary));
+}
+
+.groupMore:hover,
+.groupMore:focus-visible {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.moreHead {
+  align-items: center;
+  gap: 8px;
+}
+
+.moreBack {
+  width: 28px;
+  padding: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* The group's explanation, folded behind a hover/focus tooltip. */
+.groupInfo {
+  display: inline-flex;
+  align-items: center;
+  align-self: center;
+  color: var(--dsw-alias-label-caption);
+}
+
+.groupInfo:hover,
+.groupInfo:focus-visible {
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Center the status label geometrically: beside larger titles the capsule's line-box offset shows. */
+.statusTag {
+  height: 18px;
+  padding: 0 7px;
+  font-size: 10px;
+  line-height: 1;
+}
+
+/* The package an install just enabled: a ring that fades while the list scrolls to it. */
+.card[data-plugin-highlight] {
+  animation: dsh-plugin-highlight 2400ms ease-out;
+}
+
+@keyframes dsh-plugin-highlight {
+  0%,
+  55% {
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 40%, transparent);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card[data-plugin-highlight] {
+    animation: none;
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--dsw-alias-state-business-primary) 40%, transparent);
+  }
+}
+
+.cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.card {
+  min-width: 0;
+  /* The hover surface reaches 8px past the content on both sides while the
+     row's content stays aligned with the page header. */
+  margin: 0 -8px;
+  border-radius: var(--dsw-radius-xl);
+  /* The page itself scrolls on the base surface. Anything that scrolls inside
+     a card draws the l2 thumb (ui-theme styles/scrollbar.css rebinding contract). */
+  --dsh-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dsh-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px;
+}
+
+.cardIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  /* The same hairline frame as the component rows below. */
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-lg);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.packageImage {
+  object-fit: contain;
+}
+
+.cardMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/*
+ * A package card opens its page: the title button stretches over the whole
+ * card, and the controls at the card's end sit above that stretch, so the
+ * switch and the Add to… menu keep their own clicks.
+ */
+.cardLink {
+  position: relative;
+}
+
+.cardLink:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.cardOpen {
+  max-width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  /* font: inherit resets the size, so the card title's own size follows. */
+  font: inherit;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cardOpen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: var(--dsw-radius-xl);
+}
+
+.cardOpen:focus-visible {
+  outline: none;
+}
+
+.cardOpen:focus-visible::after {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.cardDesc {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+  overflow: hidden;
+}
+
+/* Match Session search's pulse without coupling the two feature packages. */
+.skeletonFill {
+  background: var(--dsw-alias-bg-skeleton);
+  animation: dsh-plugin-skeleton 2s cubic-bezier(0.36, 0, 0.64, 1) infinite;
+}
+
+/* Keep each real text line's height; center the shorter painted bar within it. */
+.skeletonText {
+  display: flex;
+  align-items: center;
+  height: 1lh;
+}
+
+.skeletonBar {
+  width: 100%;
+  height: 12px;
+  border-radius: var(--dsw-radius-xs);
+}
+
+.skeletonHeading { width: 48px; }
+.skeletonTitle { width: min(144px, 60%); }
+.skeletonDescription { width: min(280px, 85%); }
+.skeletonIcon { border-color: transparent; }
+
+/* Keep text-column metrics while leaving the action area blank. */
+.skeletonActions {
+  width: 36px;
+  height: 20px;
+}
+
+@keyframes dsh-plugin-skeleton {
+  0% { opacity: 1; }
+  40% { opacity: 0.6; }
+  80%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeletonFill { animation: none; }
+}
+
+.cardEnd {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 8px;
+}
+
+/* The toolbar's icon action, circular hover highlight matching toolbar controls. */
+.iconButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9999px;
+  corner-shape: round;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition: color 150ms ease, background-color 150ms ease;
+}
+
+.iconButton:hover:not(:disabled) {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--dsw-alias-label-primary);
+}
+
+:global([data-theme='dark']) .iconButton:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.iconButton:focus,
+.iconButton:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.iconButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* The toolbar's Add action, thick rounded pill capsule. */
+.addButton,
+.addPrimary,
+.addMore {
+  height: 34px;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  padding: 0 12px;
+  border-radius: 9999px;
+  corner-shape: round;
+}
+
+.addGroup {
+  display: inline-flex;
+  flex: none;
+  align-items: stretch;
+  border-radius: 9999px;
+  corner-shape: round;
+  overflow: hidden;
+}
+
+.addPrimary {
+  border-radius: 9999px 0 0 9999px;
+  corner-shape: round;
+  padding: 0 6px 0 16px;
+}
+
+.addMore {
+  width: 28px;
+  padding: 0 12px 0 2px;
+  border-left: none;
+  border-radius: 0 9999px 9999px 0;
+  corner-shape: round;
+}
+
+.iconWrap {
+  display: inline-flex;
+}
+
+/* The destructive text action in a card body: red ink inside a 30% red frame,
+   and the outline hover rebinds to a red wash instead of the gray one. */
+.danger {
+  color: var(--dsw-alias-state-error-primary);
+  border-color: color-mix(in srgb, var(--dsw-alias-state-error-primary) 30%, transparent);
+  --dsw-alias-interactive-bg-hover: color-mix(in srgb, var(--dsw-alias-state-error-primary) 8%, transparent);
+}
+
+/* Retry, uninstall, and the switch at the end of the page's head. */
+.detailActions {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 16px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* The delete of a row the person added: red on its own, not only on hover. */
+.deleteButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-state-error-primary);
+  cursor: pointer;
+}
+
+.deleteButton:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover-danger, var(--dsw-alias-interactive-bg-hover));
+}
+
+.deleteButton:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+.deleteButton:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+
+.reason {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-state-error-primary);
+  overflow-wrap: anywhere;
+  /* The Host's captured tail, when no output streamed, keeps its lines. */
+  white-space: pre-wrap;
+}
+
+.partsHead .subLabel {
+  margin: 0;
+}
+
+.partsFilter {
+  width: 200px;
+}
+
+.partsFilter:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+/* Wider than the default dialog: pnpm's lines are long, and the terminal keeps them unwrapped. The card never
+   outgrows the Modal's padding box and shares the settings panel's 800px height cap; the running screens
+   scroll inside it so the head's controls stay reachable. */
+.installDialog {
+  width: min(560px, 100%);
+  max-height: min(800px, 100%);
+}
+
+/* The spec screen's content scrolls inside the card when the guide is open on a short viewport; the footer stays put. */
+.installContent {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.installBody {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.installFooter {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.templateHint {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Where pnpm installs: the profile directory the first run names. */
+.installLocation {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.installField {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.installField input[type='text'] {
+  height: 40px;
+  padding: 0 14px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  outline: none;
+  background: var(--dsw-alias-bg-layer-3);
+  font: inherit;
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.installField input[type='text']:focus,
+.registryCustomField:focus {
+  border-color: var(--dsw-alias-state-business-primary);
+  box-shadow: inset 0 0 0 0.5px var(--dsw-alias-state-business-primary);
+}
+
+.installField input[type='text'][aria-invalid='true'],
+.registryCustomField[aria-invalid='true'] {
+  border-color: var(--dsw-alias-state-error-primary);
+  box-shadow: none;
+}
+
+.installField input[type='text'][aria-invalid='true']:focus,
+.registryCustomField[aria-invalid='true']:focus {
+  box-shadow: inset 0 0 0 0.5px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+}
+
+/* The guide under the field: opened by a text button, it names the npm package name and shows its example. */
+.guideToggle {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.guideToggle:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.guideChevron {
+  transition: transform 160ms ease;
+}
+
+.guideToggle[aria-expanded='true'] .guideChevron {
+  transform: rotate(180deg);
+}
+
+.guide {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 8px 14px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.guideHint {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* Trust guidance stays beside the install action, including while examples are collapsed. */
+.installSafety {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-state-warn-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.installSafetyText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.installSafety > svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--dsw-alias-state-warn-primary);
+}
+
+.guideList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.guideItem {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 8px 0;
+}
+
+.guideItem > button {
+  align-self: center;
+}
+
+.guideMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  min-width: 0;
+}
+
+.guideTitle {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.guideExample {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.guideExample code {
+  font-family: var(--ds-font-family-code);
+}
+
+.guideExampleLabel {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* The row under the field: the guide's toggle on the left, the registry's on the right, both folded by default. */
+.optionsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+}
+
+/* The registry toggle names the registry the install asks first, so the choice reads without unfolding. */
+.registryToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 8px 0 10px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-2);
+  font: inherit;
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.registryToggle:hover:not(:disabled) {
+  color: var(--dsw-alias-label-primary);
+}
+
+.registryToggle:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+
+.registryToggle[aria-expanded='true'] {
+  border-color: var(--dsw-alias-border-l3);
+  background: var(--dsw-alias-bg-layer-3);
+}
+
+.registryToggle[aria-expanded='true'] .guideChevron {
+  transform: rotate(180deg);
+}
+
+.registryChosen {
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* The registry options float from their toggle over the dialog: pnpm's own, the configured mirrors, and a typed
+   address, with the order asked under them. Portaled and fixed, so the dialog keeps its height. */
+.registry {
+  position: fixed;
+  z-index: 1100;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  box-sizing: border-box;
+  width: min(440px, calc(100vw - 24px));
+  margin: 0;
+  padding: 8px;
+  border: 0;
+  /* An opaque layer keeps the registry form controls readable over the dialog. */
+  background: var(--dsw-alias-bg-layer-2);
+  border-radius: var(--dsw-radius-lg);
+  --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
+  box-shadow: var(--dsw-elevation-prominent);
+  min-width: 0;
+}
+
+.registryOption {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: var(--dsw-radius-md);
+  cursor: pointer;
+}
+
+.registryOption:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+/* An offered registry is one row: the radio beside its title and the line under it. */
+label.registryOption {
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.registryOption input[type='radio'] {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--dsw-alias-brand-primary);
+}
+
+.registryTitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.registryHint {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.registryCustomPick {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.registryCustomField {
+  outline: none;
+  height: 32px;
+  margin-left: 26px;
+  padding: 0 10px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-3);
+  font: inherit;
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* The typed address's field, refusal, and line sit under its title, past the radio and its gap. */
+.registryOption > .inputError,
+.registryOption > .registryHint {
+  margin-left: 26px;
+}
+
+/* What the check refused, under the field. */
+.inputError {
+  margin: -4px 0 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+/* The footer's only action spans the dialog, as the primary action of a short form does. */
+.wide {
+  width: 100%;
+  height: 40px;
+  justify-content: center;
+  border-radius: var(--dsw-radius-md);
+}
+
+/* The installing, installed, and failed screens: a head row, the centred
+   state, the subject card, then the details toggle beside the screen's action. */
+.wizard {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  min-height: 0;
+  padding: 16px 20px 0;
+}
+
+/* Everything under the head: it scrolls when the runs' output makes the screen taller than the card. */
+.wizardScroll {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.wizardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 24px;
+}
+
+.wizardBack {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+  cursor: pointer;
+}
+
+.wizardClose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-sm);
+  background: none;
+  color: var(--dsw-alias-label-tertiary);
+  cursor: pointer;
+}
+
+.wizardClose:hover {
+  background: var(--dsw-alias-bg-layer-3);
+  color: var(--dsw-alias-label-primary);
+}
+
+.wizardHero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+.wizardIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.wizardIcon[data-state='done'] {
+  color: var(--dsw-alias-state-success-secondary);
+}
+
+.wizardIcon[data-state='error'] {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.wizardTitle {
+  margin: 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.wizardSub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.subject {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 16px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-lg);
+  text-align: center;
+}
+
+.subjectName {
+  margin: 0;
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.subjectSpec {
+  margin: 0;
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.subjectDesc,
+.subjectMeta {
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+  overflow-wrap: anywhere;
+}
+
+.wizardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.footAction {
+  height: 32px;
+  border-radius: var(--dsw-radius-md);
+}
+
+.detailsToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+}
+
+.detailsChevron {
+  transition: transform 160ms ease;
+}
+
+.detailsToggle[aria-expanded='true'] .detailsChevron {
+  transform: rotate(180deg);
+}
+
+.detailsBody {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* The failed screen's actions beside the details toggle: change the registry, retry. */
+.wizardActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* One pnpm run of the install; once several registries were asked, a badge names each run's. */
+.run {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.attemptBadge {
+  align-self: flex-start;
+  margin: 0;
+  padding: 0 6px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-bg-layer-3);
+  font-size: 11px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .detailsChevron {
+    transition: none;
+  }
+}
+
+.result,
+.resultWarn {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--dsw-radius-md);
+  font-size: 13px;
+  line-height: 20px;
+  background: color-mix(in srgb, var(--dsw-alias-state-success-primary) 10%, transparent);
+  color: var(--dsw-alias-label-primary);
+}
+
+.resultWarn {
+  background: var(--dsw-alias-state-warn-tertiary);
+}
+
+/* The approval a blocked run asks for: the packages whose install scripts pnpm did not run, and the one action. */
+.approval {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 0.5px solid color-mix(in srgb, var(--dsw-alias-state-warn-primary) 40%, transparent);
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-state-warn-tertiary);
+}
+
+.approvalTitle {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+
+.approvalText {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.approvalCaution {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 18px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.approvalList {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.approvalList code {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-bg-layer-3);
+  font-family: var(--ds-font-family-code);
+  font-size: 12px;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* The install terminal: the shared TerminalBlock at the bash card's smaller
+   size, its output capped so an expanded log scrolls inside the dialog. */
+.terminal {
+  --dsl-terminal-font: var(--dsw-font-markdown-code-block-small);
+  --dsl-terminal-line-height: 18px;
+  --dsl-terminal-output-max-height: 240px;
+  margin: 4px 0 0;
+  border: 0.5px solid var(--dsw-alias-border-l1);
+}
+
+.dependents {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dangerButton {
+  --dsw-alias-button-primary-fill: var(--dsw-alias-state-error-primary);
+  --dsw-alias-button-primary-hover: var(--dsw-alias-state-error-primary);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+}
+
+/* The head row every detail view shares: the crumb over the icon/actions row.
+   It carries the same top clearance as .pageHead — the crumb is the detail
+   views' leading content and otherwise lands under the traffic lights — and the
+   same drag ownership: it marks itself `data-window-drag`, so this row's own box
+   is the window's draggable geometry. The detail container below stays
+   content: marking it would drag the window over its text and form labels. */
+.detailTop,
+.moreHead {
+  display: flex;
+  /* The same 28px top inset `.pageHead` carries, so the row starts at the window's
+     top edge and the strip above the detail content drags the window. */
+  padding-top: 28px;
+}
+
+.detailTop {
+  flex-direction: column;
+}
+
+:global([data-platform='darwin']) .detailTop,
+:global([data-platform='darwin']) .moreHead {
+  padding-top: calc(28px + var(--dsh-frame-top-clearance, 0px));
+}
+
+.crumb {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--dsw-alias-label-tertiary);
+  font: inherit;
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.crumb:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.crumb:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.crumbIcon {
+  transform: rotate(90deg);
+}
+
+/* Head row: the pack's icon at one edge, its actions at the other; the name
+   block sits under the icon (figma detail handoff). */
+.detailHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 32px 0 0;
+}
+
+.detailMain {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 20px;
+}
+
+.detailTitle {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.versionTag {
+  flex: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.detailDesc {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+/* The package or row identity under the title, where a title of its own or a
+   shortened name hides it. */
+.detailName {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+.detailName code {
+  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+}
+
+/* The unknown-package note under the name block. */
+.detail > .detailDesc {
+  margin-top: 12px;
+}
+
+.packagePreview {
+  display: block;
+  align-self: flex-start;
+  max-width: 100%;
+  max-height: 320px;
+  margin-top: 24px;
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-lg);
+  object-fit: contain;
+}
+
+.detailSections {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.detailSection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.sectionCount {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* A bundle's source facts: label at the start, value at the end, one ruled line each. */
+.facts {
+  margin: 0;
+}
+
+.facts div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 2px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+}
+
+.facts dt {
+  flex: none;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.facts dd {
+  min-width: 0;
+  margin: 0;
+  font-size: 13px;
+  line-height: 20px;
+  text-align: end;
+  overflow-wrap: anywhere;
+}
+
+.facts code {
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--dsw-alias-bg-module-platform);
+  box-decoration-break: clone;
+  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 12px;
+}
+
+/* The way into a package's page. */
+.cardArrow {
+  flex: none;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* Rows sit on the page ground, one hairline apart, so they read on a white page too. */
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  padding: 12px 2px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.rowLine {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.rowIcon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-md);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.rowMain {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.rowId {
+  font-size: 13.5px;
+  line-height: 20px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+  overflow-wrap: anywhere;
+}
+
+.row[data-state='off'] .rowId {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.rowModule {
+  font-family: var(--dsw-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+  font-size: 11.5px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-tertiary);
+  overflow-wrap: anywhere;
+}
+
+/* A row with a configuration page: its name opens the page, the arrow says so. */
+.rowOpen {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rowOpen:hover .rowId {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rowOpenIcon {
+  flex: none;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.rowOpen:hover .rowOpenIcon {
+  color: var(--dsw-alias-label-primary);
+}
+
+.rowState {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  gap: 6px;
+  font-size: 12.5px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+  white-space: nowrap;
+}
+
+.row[data-state='failed'] .rowState {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+
+
+.rowFailure {
+  margin: 4px 0 0 56px;
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-state-error-primary);
+  overflow-wrap: anywhere;
+}
+
+.toolbar[hidden] {
+  display: none;
+}
+
+/* Installed and contributed tabs under the page header, aligned with the title; the negative margin halves
+   the page's 32px row gap, so the tabs read as part of the header. */
+.pageTabs {
+  display: none !important;
+  margin-top: -16px;
+}
+
+.pageTabList {
+  width: fit-content;
+  min-width: 240px;
+}
+
+/* The Installed groups keep the page's row gap inside their tab panel. */
+.installedPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  min-width: 0;
+}
+
+.tabPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+.installedSectionHead {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.installedHeadRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 10px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.08));
+}
+
+.platformSection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  min-width: 0;
+}
+
+.platformIconsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 10px;
+  padding: 4px 2px 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  scroll-behavior: smooth;
+  width: 100%;
+  min-width: 0;
+}
+
+.platformIconsRow::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbarRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 0 4px;
+  user-select: none;
+}
+
+.scrollArrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  flex: none;
+  transition: all 150ms ease;
+}
+
+.scrollArrow:hover:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.06));
+  color: var(--dsw-alias-label-primary);
+}
+
+.scrollArrow:active:not(:disabled) {
+  background: var(--dsw-alias-interactive-bg-active, rgba(0, 0, 0, 0.1));
+}
+
+.scrollArrow:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.scrollTrack {
+  position: relative;
+  flex: 1;
+  height: 6px;
+  background: var(--dsw-alias-bg-layer-3, rgba(0, 0, 0, 0.08));
+  border-radius: 9999px;
+  corner-shape: round;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.scrollThumb {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  background: var(--dsw-alias-label-tertiary, #b0b0b5);
+  border-radius: 9999px;
+  corner-shape: round;
+  cursor: grab;
+  transition: background-color 150ms ease;
+}
+
+.scrollThumb:hover {
+  background: var(--dsw-alias-label-secondary, #707075);
+}
+
+.scrollThumb:active {
+  cursor: grabbing;
+  background: var(--dsw-alias-label-primary, #303035);
+}
+
+.platformIconTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+  padding: 0;
+  flex: none;
+  color: var(--dsw-alias-label-secondary);
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.22s ease, border-color 0.15s ease, color 0.15s ease;
+  user-select: none;
+}
+
+.platformIconTile:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.12), 0 2px 4px rgba(0, 0, 0, 0.06);
+  border-color: var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.16));
+  color: var(--dsw-alias-label-primary);
+}
+
+.platformIconTile:active {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.platformIconTile:focus-visible {
+  outline: var(--dsw-focus-ring-width, 2px) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.platformIconInner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.installedSectionTitle {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--dsw-alias-label-primary, #1e2025);
+  letter-spacing: -0.01em;
+}
+
+.subTabsRow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: 100%;
+  margin-top: 14px;
+  margin-bottom: 12px;
+}
+
+.platformCheckIcon {
+  color: #10b981;
+}
+
+.platformPlusBtnInstalled {
+  color: #10b981 !important;
+  background: rgba(16, 185, 129, 0.12) !important;
+}
+
+.platformPlusBtnInstalled:hover {
+  background: rgba(16, 185, 129, 0.22) !important;
+}
+
+.sectionGearButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--dsw-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  padding: 0;
+  transition: all 140ms ease;
+}
+
+.sectionGearButton:hover {
+  background: var(--dsw-alias-bg-hover, rgba(0, 0, 0, 0.05));
+  color: var(--dsw-alias-label-primary);
+}
+
+.subTabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+}
+
+.subTab {
+  box-sizing: border-box;
+  padding: 6px 16px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+}
+
+.subTab:hover:not(.subTabActive) {
+  color: var(--dsw-alias-label-primary);
+}
+
+.subTabActive {
+  background: var(--dsw-alias-bg-layer-2, #ece9e5);
+  color: var(--dsw-alias-label-primary, #1e1e1e);
+  font-weight: 600;
+}
+
+.page.inSettings {
+  padding: 0;
+  overflow: visible;
+  height: auto;
+  gap: 0;
+}
+
+.page.inSettings .settingsView {
+  padding: 0 0 40px;
+  max-width: 100%;
+}
+
+/* Settings view matching user's requested clean design */
+.settingsView {
+  padding: 32px 40px 60px;
+  max-width: 980px;
+  margin: 0 auto;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.settingsHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.settingsTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.settingsTitle {
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--dsw-alias-label-primary);
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.settingsSubtitle {
+  font-size: 14px;
+  color: var(--dsw-alias-label-secondary);
+  margin: 0;
+}
+
+.settingsHeadActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.browseDirectoryButton {
+  box-sizing: border-box;
+  height: 34px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.14));
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  color: var(--dsw-alias-label-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 150ms ease;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.browseDirectoryButton:hover {
+  background: var(--dsw-alias-bg-layer-2, #f5f5f5);
+  border-color: var(--dsw-alias-border-l1, rgba(0, 0, 0, 0.24));
+}
+
+.settingsSubBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+
+.settingsPills {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: var(--dsw-alias-bg-layer-2, #f3f4f6);
+  padding: 3px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.06));
+}
+
+.settingsPill {
+  padding: 6px 14px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: none;
+  background: transparent;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary);
+  cursor: pointer;
+  transition: all 120ms ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.settingsPill:hover:not(.settingsPillActive) {
+  color: var(--dsw-alias-label-primary);
+}
+
+.settingsPillActive {
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  color: var(--dsw-alias-label-primary);
+  font-weight: 600;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.settingsSearchBox {
+  position: relative;
+  width: 260px;
+  display: flex;
+  align-items: center;
+}
+
+.settingsSearchField {
+  width: 100%;
+  height: 36px;
+  padding: 0 14px 0 36px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.14));
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  font-size: 13px;
+  color: var(--dsw-alias-label-primary);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.settingsSearchField:focus,
+.settingsSearchField:focus-visible {
+  border-color: rgba(0, 0, 0, 0.24);
+  outline: none;
+  box-shadow: none;
+}
+
+:global([data-theme='dark']) .settingsSearchField:focus,
+:global([data-theme='dark']) .settingsSearchField:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.settingsSearchGlyph {
+  position: absolute;
+  left: 12px;
+  color: var(--dsw-alias-label-caption);
+  pointer-events: none;
+}
+
+.settingsCard {
+  background: var(--dsw-alias-bg-layer-1, #ffffff);
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.1));
+  border-radius: var(--dsw-radius-lg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.settingsCardList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.settingsRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.06));
+  transition: background-color 150ms ease;
+}
+
+.settingsRow:last-child {
+  border-bottom: none;
+}
+
+.settingsRow:hover {
+  background-color: var(--dsw-alias-interactive-bg-hover, rgba(0, 0, 0, 0.018));
+}
+
+.settingsRowMain {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: 1 1 auto;
+  min-width: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+}
+
+.settingsRowIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-2, #f8f9fa);
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.08));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.settingsRowContent {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.settingsRowTitleWrap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.settingsRowTitleText {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+
+.settingsRowBadgeText {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-caption);
+  background: var(--dsw-alias-bg-layer-2, #f3f4f6);
+  padding: 2px 8px;
+  border-radius: var(--dsw-radius-sm);
+}
+
+.settingsRowDescText {
+  font-size: 12.5px;
+  color: var(--dsw-alias-label-secondary);
+  line-height: 1.4;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 540px;
+}
+
+.settingsRowEnd {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex: none;
+}
+
+.settingsRowChevron {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-caption);
+  cursor: pointer;
+  padding: 0;
+  transition: color 150ms ease, transform 150ms ease;
+}
+
+.settingsRowChevron:hover {
+  color: var(--dsw-alias-label-primary);
+  transform: translateX(2px);
+}
+
+.settingsEmptyRow {
+  padding: 36px 16px;
+  text-align: center;
+  list-style: none;
+}
+
+/* Platforms & Tools Catalog Showcase (matching Image 1 & Image 2) */
+
+.platformsCatalogWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  margin-top: 8px;
+}
+
+.platformCategorySection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.platformCategoryHead {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  margin-left: -6px;
+  border-radius: var(--dsw-radius-sm);
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.platformCategoryHead:hover {
+  background-color: var(--dsw-alias-surface-hover, rgba(0, 0, 0, 0.04));
+}
+
+.platformCategoryHead:hover .platformCategoryTitle {
+  color: var(--dsw-alias-accent-primary, #0969da);
+}
+
+.platformCategoryHead:hover .platformCategoryChevron {
+  color: var(--dsw-alias-accent-primary, #0969da);
+}
+
+.platformCategoryHead:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.platformCategoryTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--dsw-alias-label-primary, #1e2025);
+  letter-spacing: -0.01em;
+  transition: color 0.15s ease;
+}
+
+.platformCategoryChevron {
+  width: 14px;
+  height: 14px;
+  color: var(--dsw-alias-label-caption, #8b949e);
+  flex-shrink: 0;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), color 0.15s ease;
+}
+
+.platformCategoryChevronExpanded {
+  transform: rotate(90deg);
+}
+
+.platformGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  width: 100%;
+}
+
+@media (max-width: 680px) {
+  .platformGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.platformCard {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: var(--dsw-radius-md);
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  min-height: 60px;
+  box-sizing: border-box;
+}
+
+.platformCard:hover {
+  background: var(--dsw-alias-bg-hover, rgba(0, 0, 0, 0.04));
+  border-color: var(--dsw-alias-border-subtle, rgba(0, 0, 0, 0.06));
+}
+
+:global([data-theme='dark']) .platformCard:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.platformCard:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.platformCardLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.platformLogoWrap {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--dsw-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--dsw-alias-bg-surface, #ffffff);
+  border: 0.5px solid var(--dsw-alias-border-subtle, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:global([data-theme='dark']) .platformLogoWrap {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.platformLogoImg {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  display: block;
+}
+
+.platformLogoImg[src^='data:image/png'] {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.platformCardMeta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.platformNameRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.platformName {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--dsw-alias-label-primary, #1e2025);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.platformDesc {
+  font-size: 12px;
+  line-height: 1.35;
+  color: var(--dsw-alias-label-caption, #71717a);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.platformPlusBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--dsw-radius-sm);
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-primary, #111827);
+  cursor: pointer;
+  flex-shrink: 0;
+  padding: 0;
+  transition: all 140ms ease;
+}
+
+:global([data-theme='dark']) .platformPlusBtn {
+  color: #f3f4f6;
+}
+
+.platformCard:hover .platformPlusBtn {
+  color: var(--dsw-alias-label-primary, #000000);
+  background: var(--dsw-alias-bg-layer-2, rgba(0, 0, 0, 0.08));
+}
+
+:global([data-theme='dark']) .platformCard:hover .platformPlusBtn {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+}
+
+.platformPlusBtn:hover {
+  background: var(--dsw-alias-bg-layer-3, rgba(0, 0, 0, 0.12));
+  transform: scale(1.12);
+}
+
+:global([data-theme='dark']) .platformPlusBtn:hover {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.platformPlusIcon {
+  width: 18px;
+  height: 18px;
+}
+
+.platformInstallingBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-secondary, #52525b);
+  padding: 0 8px;
+}
+
+.platformCardRight {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.platformCardMenuWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.platformDotsBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  corner-shape: round;
+  border: none;
+  background: var(--dsw-alias-bg-layer-2, rgba(0, 0, 0, 0.04));
+  color: var(--dsw-alias-label-secondary, #71717a);
+  cursor: pointer;
+  padding: 0;
+  transition: opacity 140ms ease, background-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+
+.platformCardRight .platformDotsBtn {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.platformCard:hover .platformCardRight .platformDotsBtn,
+.platformCard:focus-within .platformCardRight .platformDotsBtn,
+.platformCardRight .platformDotsBtn[data-menu-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.platformDotsBtn:hover {
+  background: var(--dsw-alias-bg-hover, rgba(0, 0, 0, 0.08));
+  color: var(--dsw-alias-label-primary, #1e2025);
+  transform: scale(1.05);
+}
+
+:global([data-theme='dark']) .platformDotsBtn {
+  background: rgba(255, 255, 255, 0.06);
+  color: #a1a1aa;
+}
+
+:global([data-theme='dark']) .platformDotsBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.platformDetailMenuAnchor {
+  position: relative;
+  display: inline-flex;
+}
+
+.tryNowPillButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: none;
+  background: #000000;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 120ms ease;
+  flex-shrink: 0;
+}
+
+:global([data-theme='dark']) .tryNowPillButton {
+  background: #f3f4f6;
+  color: #111827;
+}
+
+.tryNowPillButton:hover {
+  opacity: 0.88;
+  transform: translateY(-1px);
+}
+
+.tryNowPillButton:active {
+  transform: translateY(0);
+}
+
+.detailFeatureRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  flex: 1;
+}
+
+.detailFeatureTile {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-fill-tertiary, rgba(0, 0, 0, 0.04));
+  color: var(--dsw-alias-label-secondary, #52525b);
+}
+
+:global([data-theme='dark']) .detailFeatureTile {
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.detailFeatureName {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--dsw-alias-label-primary, #111827);
+}
+
+.detailFeatureDesc {
+  font-size: 12px;
+  line-height: 1.4;
+  color: var(--dsw-alias-label-caption, #71717a);
+}
+
+.platformSettingsBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 16px;
+  border-radius: 9999px !important;
+  corner-shape: round;
+  border: 0.5px solid var(--dsw-alias-border-l2, rgba(0, 0, 0, 0.12));
+  background: var(--dsw-alias-bg-surface, #ffffff);
+  color: var(--dsw-alias-label-primary, #1e2025);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 140ms ease;
+  user-select: none;
+}
+
+.platformSettingsBtn:hover {
+  background: var(--dsw-alias-bg-hover, rgba(0, 0, 0, 0.05));
+  border-color: rgba(0, 0, 0, 0.22);
+  transform: translateY(-1px);
+}
+
+.platformSettingsBtn:active {
+  transform: translateY(0);
+}
+
+:global([data-theme='dark']) .platformSettingsBtn {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #f4f4f5;
+}
+
+:global([data-theme='dark']) .platformSettingsBtn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.25);
+}
+
+.platformContextMenu {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  z-index: 1200;
+  min-width: 150px;
+  padding: 6px;
+  background: #ffffff !important;
+  border: 1px solid rgba(0, 0, 0, 0.1) !important;
+  border-radius: var(--dsw-radius-lg);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.04) !important;
+  animation: contextMenuPop 120ms cubic-bezier(0.16, 1, 0.3, 1);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+:global([data-theme='dark']) .platformContextMenu {
+  background: #ffffff !important;
+  border-color: rgba(0, 0, 0, 0.1) !important;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.15), 0 2px 6px rgba(0, 0, 0, 0.06) !important;
+}
+
+@keyframes contextMenuPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.contextMenuItem {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 12px;
+  border-radius: var(--dsw-radius-sm);
+  border: none;
+  background: transparent;
+  color: #1e2025 !important;
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 120ms ease, color 120ms ease;
+  user-select: none;
+}
+
+:global([data-theme='dark']) .contextMenuItem {
+  color: #1e2025 !important;
+}
+
+.contextMenuItem:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+:global([data-theme='dark']) .contextMenuItem:hover {
+  background: rgba(0, 0, 0, 0.05) !important;
+}
+
+.contextMenuItemDanger {
+  color: #ef4444 !important;
+}
+
+.contextMenuItemDanger:hover {
+  background: rgba(239, 68, 68, 0.08) !important;
+}
+
+.contextMenuIcon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contextMenuDivider {
+  height: 1px;
+  background: rgba(0, 0, 0, 0.08) !important;
+  margin: 4px 6px;
+}
+
+:global([data-theme='dark']) .contextMenuDivider {
+  background: rgba(0, 0, 0, 0.08) !important;
+}
+
+.toolsCardsGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+}
+
+@media (max-width: 720px) {
+  .toolsCardsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.toolsCardsGrid .card {
+  position: relative;
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--dsw-radius-md);
+  background: transparent;
+  border: 1px solid transparent;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  min-height: 60px;
+  transition: background-color 140ms ease, border-color 140ms ease, box-shadow 140ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+:global([data-theme='dark']) .toolsCardsGrid .card {
+  background: transparent;
+  border-color: transparent;
+}
+
+.toolsCardsGrid .card:hover {
+  background: var(--dsw-alias-bg-hover, rgba(0, 0, 0, 0.04));
+  border-color: var(--dsw-alias-border-subtle, rgba(0, 0, 0, 0.06));
+  box-shadow: none;
+}
+
+:global([data-theme='dark']) .toolsCardsGrid .card:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+
+.toolsCardsGrid .cardHead {
+  padding: 0;
+  gap: 12px;
+}
+
+.toolsCardsGrid .cardIcon {
+  width: 38px;
+  height: 38px;
+  border-radius: var(--dsw-radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  background: var(--dsw-alias-bg-surface, #ffffff);
+  border: 0.5px solid var(--dsw-alias-border-subtle, rgba(0, 0, 0, 0.08));
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+:global([data-theme='dark']) .toolsCardsGrid .cardIcon {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.toolsCardsGrid .cardIcon svg,
+.toolsCardsGrid .cardIcon img {
+  width: 25px;
+  height: 25px;
+  object-fit: contain;
+}
+
+.toolsCardsGrid .cardTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.toolsCardsGrid .cardDesc {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  color: var(--dsw-alias-label-caption, #8b949e);
+  line-height: 1.35;
+}

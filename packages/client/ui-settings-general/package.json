@@ -1,0 +1,86 @@
+{
+  "name": "@aethroxis/client-ui-settings-general",
+  "description": "Settings ownerless-copy and product onboarding plugin: the General section, shell trigger/header chrome content, settings dictionaries, and the versioned welcome notice",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-settings-general"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/client-ui-settings",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-connection",
+        "@aethroxis/api-remotes",
+        "@aethroxis/client-ui-sidebar",
+        "@aethroxis/client-shortcuts",
+        "@aethroxis/client-modules",
+        "@aethroxis/client-ui-layout"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-modules": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-layout": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/client-ui-settings": "workspace:*",
+    "@aethroxis/client-ui-sidebar": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/remote-mock": "workspace:*",
+    "clsx": "^2.0.0",
+    "react": "^18.2.0",
+    "@aethroxis/settings": "workspace:*",
+    "react-dom": "^18.2.0",
+    "@aethroxis/client-shortcuts": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

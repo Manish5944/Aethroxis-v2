@@ -1,0 +1,43 @@
+/** Window-chrome controls for the fully hidden sidebar (frame shell.leading seat). */
+import {
+  IconPanelLeftOutlineRegular, Tooltip,
+} from '@aethroxis/client-ui-primitives'
+import type { InjectFace, PropsLocale, PropsRuntime } from '@aethroxis/client-ui-slots'
+// Type-only: pulls the frame's shell.leading slot declaration.
+import type {} from '@aethroxis/client-ui-layout/client'
+import type { SidebarRootInjected } from './contract/slots.ts'
+import css from './HeaderLeadingControls.module.css'
+
+/** Full props of the shell.leading occupant. */
+export type HeaderLeadingControlsProps =
+  PropsRuntime<'shell.leading'>
+  & InjectFace<SidebarRootInjected>
+  & PropsLocale<'sidebar'>
+
+/**
+ * Sidebar-open control in the frame's window-chrome seat.
+ * On macOS desktop a collapsed sidebar hides entirely (no rail), taking the
+ * toggle off screen; this occupant puts it back beside the traffic
+ * lights. The frame mounts the seat only in that state and owns its
+ * placement, so the occupant renders unconditionally.
+ * @param props - Injected sidebar actions plus the sidebar locale seat.
+ * @returns the sidebar toggle window-chrome control.
+ */
+export function HeaderLeadingControls({ toggleSidebar, useShortcuts, t }: HeaderLeadingControlsProps) {
+  const shortcut = useShortcuts(rows => rows.find(row => row.id === 'sidebar.left.toggle'))
+  return (
+    <div className={css.controls}>
+      <Tooltip label={t('toggle.open')} shortcutKeys={shortcut?.keys} delayMs={500}>
+        <button
+          type="button"
+          className={css.iconButton}
+          aria-label={t('toggle.open')}
+          aria-keyshortcuts={shortcut?.aria}
+          onClick={() => { toggleSidebar() }}
+        >
+          <IconPanelLeftOutlineRegular size={16} />
+        </button>
+      </Tooltip>
+    </div>
+  )
+}

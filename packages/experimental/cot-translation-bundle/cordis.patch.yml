@@ -1,0 +1,8 @@
+- insert:
+    - id: translator
+      name: '@aethroxis/experimental-translator'
+    - id: cot-translation
+      name: '@aethroxis/experimental-client-ui-cot-translation'
+      config:
+        provider: bing
+        targetLanguage: auto

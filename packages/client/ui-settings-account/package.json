@@ -1,0 +1,83 @@
+{
+  "name": "@aethroxis/client-ui-settings-account",
+  "description": "Manage DeepSeek login and open Platform billing pages",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-settings-account"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-remotes",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-chat",
+        "@aethroxis/client-ui-layout",
+        "@aethroxis/client-ui-settings",
+        "@aethroxis/client-ui-theme"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-chat": "workspace:*",
+    "@aethroxis/client-ui-layout": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-settings": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/client-ui-theme": "workspace:*",
+    "@aethroxis/deepseek-account": "workspace:*",
+    "@aethroxis/settings": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@types/big.js": "^6.2.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@aethroxis/client-ui-settings-models": "workspace:*",
+    "@aethroxis/host-webserver": "workspace:*",
+    "big.js": "^7.0.1",
+    "@aethroxis/client-product-analytics": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "dependencies": {
+    "@aethroxis/schemastery": "workspace:~"
+  }
+}

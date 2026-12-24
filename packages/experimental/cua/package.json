@@ -1,0 +1,99 @@
+{
+  "name": "@aethroxis/cua",
+  "description": "Shared Computer Use application objects, authorization, and logged tool execution",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/experimental/cua"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./api": {
+      "types": "./lib/types/api.d.ts",
+      "default": "./lib/api.js"
+    },
+    "./bridge": {
+      "types": "./lib/types/bridge.d.ts",
+      "default": "./lib/bridge.js"
+    },
+    "./native-client": {
+      "types": "./lib/types/native-client.d.ts",
+      "default": "./lib/native-client.js"
+    },
+    "./protocol": {
+      "types": "./lib/types/protocol.d.ts",
+      "default": "./lib/protocol.js"
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/api.js",
+    "lib/bridge.js",
+    "lib/native-client.js",
+    "lib/protocol.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/computer-use": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/subprocess": "workspace:*",
+    "@aethroxis/user-questions": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/llm": "workspace:*"
+  },
+  "dependencies": {
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "zod": "^4.4.3",
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/atomic-write": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/working-directory": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/cordis-plugin-include": "workspace:~",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/attachment-local": "workspace:*",
+    "@aethroxis/computer-use": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/subprocess": "workspace:*",
+    "@aethroxis/subprocess-local": "workspace:*",
+    "@aethroxis/fs-local": "workspace:*",
+    "@aethroxis/llm-deepseek": "workspace:*",
+    "@aethroxis/ptc-runtime-node": "workspace:*",
+    "@aethroxis/sandbox-local": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "sharp": "^0.35.3",
+    "@aethroxis/ptc-runtime": "workspace:*",
+    "@aethroxis/user-questions": "workspace:*",
+    "@aethroxis/settings": "workspace:*",
+    "@aethroxis/app-boot": "workspace:*",
+    "@aethroxis/config-editor": "workspace:*",
+    "@aethroxis/hmr": "workspace:*",
+    "@aethroxis/cordis-plugin-timer": "workspace:~"
+  }
+}

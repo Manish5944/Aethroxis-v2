@@ -1,0 +1,88 @@
+{
+  "name": "@aethroxis/client-ui-tool",
+  "description": "Client Tool call-tree renderer and keyed per-tool presentation slot",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-tool"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-workspace-controller",
+        "@aethroxis/client-connection",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-conversation"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/spill-policy": "workspace:*",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/tool-jobs": "workspace:*",
+    "@aethroxis/tool-session-query": "workspace:*",
+    "@aethroxis/tool-terminal": "workspace:*",
+    "@aethroxis/spill": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@aethroxis/api-workspace-controller": "workspace:*",
+    "@aethroxis/client-ui-chat": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/util-workspace-path": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "clsx": "^2.0.0",
+    "@aethroxis/ptc-runtime": "workspace:*",
+    "@aethroxis/token-meter": "workspace:*",
+    "@aethroxis/user-questions": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

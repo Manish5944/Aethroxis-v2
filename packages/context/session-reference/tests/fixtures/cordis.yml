@@ -1,0 +1,19 @@
+- name: '@aethroxis/session'
+- name: '@aethroxis/system-prompt'
+- name: '@aethroxis/tools'
+- name: '@aethroxis/fs-local'
+- name: '@aethroxis/session-projection'
+- name: '@aethroxis/working-directory'
+- name: '@aethroxis/tool-fs'
+- name: '@aethroxis/session-query-sqlite'
+  config:
+    path: ':memory:'
+    openAt: never
+- name: '@aethroxis/session-reference'
+  config:
+    maxReferenceBytes: 360
+- name: './source-session.ts'
+- name: '@aethroxis/spill-local'
+  config:
+    root: '{{spillRoot}}'
+    cleanupPeriodDays: 0

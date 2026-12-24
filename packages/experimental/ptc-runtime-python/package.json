@@ -1,0 +1,51 @@
+{
+  "name": "@aethroxis/experimental-ptc-runtime-python",
+  "description": "CPython subprocess implementation of the Aethroxis PTC execution seam",
+  "version": "0.2.1-rc.2",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/experimental/ptc-runtime-python"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "py/**/*.py",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/ptc-runtime": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/sandbox": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/ptc-runtime": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/sandbox": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "@aethroxis/sandbox-local": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session": "workspace:*"
+  },
+  "dependencies": {
+    "@aethroxis/schemastery": "workspace:~"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

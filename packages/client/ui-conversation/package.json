@@ -1,0 +1,107 @@
+{
+  "name": "@aethroxis/client-ui-conversation",
+  "description": "Target-neutral Conversation assembly, shell, composer, queue, and view navigation",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-conversation"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-session-controller",
+        "@aethroxis/client-file-upload",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-layout",
+        "@aethroxis/client-ui-renderer",
+        "@aethroxis/client-ui-session",
+        "@aethroxis/client-ui-settings",
+        "@aethroxis/client-ui-workspace"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/api-session-controller": "workspace:*",
+    "@aethroxis/api-workspace-controller": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-file-upload": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-layout": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/client-ui-settings": "workspace:*",
+    "@aethroxis/client-ui-workspace": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/commands": "workspace:*",
+    "@aethroxis/goal": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/llm-retry": "workspace:*",
+    "@aethroxis/plan-mode": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/token-meter": "workspace:*",
+    "@aethroxis/tool-todo": "workspace:*",
+    "@aethroxis/util-crypto": "workspace:*",
+    "@aethroxis/workspace": "workspace:*",
+    "@aethroxis/file-reference": "workspace:*",
+    "@aethroxis/util-workspace-path": "workspace:*",
+    "react": "^18.2.0",
+    "@lexical/headless": "^0.49.0",
+    "react-dom": "^18.2.0",
+    "zod": "4.4.3",
+    "lexical": "^0.49.0",
+    "clsx": "^2.0.0",
+    "@lexical/utils": "^0.49.0",
+    "@lexical/text": "^0.49.0",
+    "@lexical/plain-text": "^0.49.0",
+    "@lexical/history": "^0.49.0",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/settings": "workspace:*",
+    "@aethroxis/client-shortcuts": "workspace:*",
+    "@aethroxis/client-product-analytics": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

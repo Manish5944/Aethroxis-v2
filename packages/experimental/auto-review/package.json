@@ -1,0 +1,85 @@
+{
+  "name": "@aethroxis/experimental-auto-review",
+  "description": "Per-tool LLM authorization review for the Aethroxis Auto permission preset",
+  "version": "0.2.1-rc.2",
+  "icon": "./icon.svg",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/experimental/auto-review"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./locale/*.json": "./locale/*.json",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "icon.svg",
+    "locale/*.json",
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-instructions": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/permission-presets": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/working-directory": "workspace:*"
+  },
+  "dependencies": {
+    "@aethroxis/util-values": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-instructions": "workspace:*",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/bash-sandbox": "workspace:*",
+    "@aethroxis/compaction": "workspace:*",
+    "@aethroxis/fs-local": "workspace:*",
+    "@aethroxis/fs-observation-policy": "workspace:*",
+    "@aethroxis/fs-sandbox": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/llm-deepseek": "workspace:*",
+    "@aethroxis/llm-deepseek-api-key": "workspace:*",
+    "@aethroxis/permission-presets": "workspace:*",
+    "@aethroxis/ptc-runtime-node": "workspace:*",
+    "@aethroxis/sandbox": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/shell": "workspace:*",
+    "@aethroxis/shell-env": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/subprocess-local": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/tool-bash": "workspace:*",
+    "@aethroxis/tool-fs": "workspace:*",
+    "@aethroxis/tool-subagent": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/user-approval": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/working-directory": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "aethroxis": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

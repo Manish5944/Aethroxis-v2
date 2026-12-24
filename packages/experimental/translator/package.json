@@ -1,0 +1,68 @@
+{
+  "name": "@aethroxis/experimental-translator",
+  "description": "Machine translation with reusable Session results",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/experimental/translator"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/credentials": "workspace:*",
+    "@aethroxis/launch-environment": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/app-boot": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/credentials": "workspace:*",
+    "@aethroxis/launch-environment": "workspace:*",
+    "@aethroxis/llm-deepseek": "workspace:*",
+    "@aethroxis/llm-deepseek-api-key": "workspace:*",
+    "@aethroxis/llm-deepseek-account": "workspace:*",
+    "@aethroxis/deepseek-account": "workspace:*",
+    "@aethroxis/deepseek-llm-api-extensions": "workspace:*",
+    "@aethroxis/session-log-deepseek": "workspace:*",
+    "@aethroxis/session-query-sqlite": "workspace:*"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "name": "@aethroxis/terminal-bash",
+  "description": "Persistent shell PTY backend over the Aethroxis subprocess terminal primitive",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/terminal/terminal-bash"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/terminal": "workspace:*",
+    "@aethroxis/sandbox": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/subprocess": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/working-directory": "workspace:*"
+  },
+  "dependencies": {
+    "@aethroxis/lazy-require": "workspace:*",
+    "@aethroxis/pwsh-local": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "@xterm/headless": "^6.0.0"
+  },
+  "devDependencies": {
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/terminal": "workspace:*",
+    "@aethroxis/sandbox": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/subprocess": "workspace:*",
+    "@aethroxis/subprocess-local": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/working-directory": "workspace:*"
+  }
+}

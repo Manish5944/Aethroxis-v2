@@ -1,0 +1,60 @@
+{
+  "name": "@aethroxis/settings",
+  "description": "Abstract user-settings seam (ctx.settings) for the Aethroxis",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/settings/settings"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "@aethroxis/cordis-plugin-timer": "workspace:~",
+    "@aethroxis/app-boot": "workspace:*",
+    "@aethroxis/hmr": "workspace:*",
+    "@aethroxis/agent-default-model": "workspace:*",
+    "yaml": "^2.8.1"
+  },
+  "dependencies": {
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/config-editor": "workspace:*",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/cosmokit": "workspace:~",
+    "yaml": "^2.8.1"
+  }
+}

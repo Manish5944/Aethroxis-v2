@@ -1,0 +1,4 @@
+- id: sandbox
+  name: '@aethroxis/sandbox-local'
+- id: skills
+  name: '@aethroxis/skill'

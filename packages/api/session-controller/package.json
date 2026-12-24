@@ -1,0 +1,171 @@
+{
+  "name": "@aethroxis/api-session-controller",
+  "description": "Session Remote commands, cold reads, and live control transport",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/api/session-controller"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./remote-events": {
+      "types": "./lib/types/remote-events.d.ts",
+      "default": "./lib/types/remote-events.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "external": [
+        "@aethroxis/api-gateway/client"
+      ],
+      "inject": [
+        "@aethroxis/api-gateway",
+        "@aethroxis/client-file-upload"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/deque": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "mime-types": "^3.0.2",
+    "zod": "4.4.3"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-default-model": "workspace:*",
+    "@aethroxis/agent-preset-registry": "workspace:*",
+    "@aethroxis/api-gateway": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-file-upload": "workspace:*",
+    "@aethroxis/commands": "workspace:*",
+    "@aethroxis/credentials": "workspace:*",
+    "@aethroxis/file-reference": "workspace:*",
+    "@aethroxis/fs": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/native-command": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-projection-cache": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/settings": "workspace:*",
+    "@aethroxis/skill": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/typert-registry": "workspace:*",
+    "@aethroxis/util-time": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/util-workspace-path": "workspace:*",
+    "@aethroxis/workspace": "workspace:*",
+    "@aethroxis/working-directory": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@aethroxis/session-persistence": {
+      "optional": true
+    },
+    "@aethroxis/session-projection-cache": {
+      "optional": true
+    },
+    "@aethroxis/settings": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@aethroxis/api-remote-access": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-default-model": "workspace:*",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/agent-preset-registry": "workspace:*",
+    "@aethroxis/api-gateway": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-file-upload": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/commands": "workspace:*",
+    "@aethroxis/credentials": "workspace:*",
+    "@aethroxis/file-reference": "workspace:*",
+    "@aethroxis/fs": "workspace:*",
+    "@aethroxis/fs-local": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/native-command": "workspace:*",
+    "@aethroxis/permission-presets": "workspace:*",
+    "@aethroxis/remote-mock": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-projection-cache": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/settings": "workspace:*",
+    "@aethroxis/skill": "workspace:*",
+    "@aethroxis/storage": "workspace:*",
+    "@aethroxis/storage-domain": "workspace:*",
+    "@aethroxis/storage-json": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/typert-registry": "workspace:*",
+    "@aethroxis/util-crypto": "workspace:*",
+    "@aethroxis/util-time": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/util-workspace-path": "workspace:*",
+    "@aethroxis/workspace": "workspace:*",
+    "@types/mime-types": "^3.0.1",
+    "@aethroxis/working-directory": "workspace:*"
+  }
+}

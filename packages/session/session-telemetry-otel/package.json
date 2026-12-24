@@ -1,0 +1,64 @@
+{
+  "name": "@aethroxis/session-telemetry-otel",
+  "description": "Feedback-authorized Session logs over byte-bounded OpenTelemetry HTTP requests",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/session/session-telemetry-otel"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@opentelemetry/api-logs": "0.222.0",
+    "@aethroxis/schemastery": "workspace:~"
+  },
+  "peerDependencies": {
+    "@aethroxis/command-feedback": "workspace:*",
+    "@aethroxis/message-feedback": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-telemetry": "workspace:*",
+    "@aethroxis/anonymous-user-id": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/otel": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis-plugin-logger-console": "workspace:~",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/app-boot": "workspace:*",
+    "@aethroxis/bash-local": "workspace:*",
+    "@aethroxis/command-feedback": "workspace:*",
+    "@aethroxis/message-feedback": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/loader-smoke": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-checkpoint-policy": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/session-telemetry": "workspace:*",
+    "@aethroxis/subprocess-local": "workspace:*",
+    "@aethroxis/anonymous-user-id": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/http-proxy": "workspace:*",
+    "@aethroxis/otel": "workspace:*"
+  }
+}

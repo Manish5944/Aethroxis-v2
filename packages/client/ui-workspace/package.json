@@ -1,0 +1,94 @@
+{
+  "name": "@aethroxis/client-ui-workspace",
+  "description": "Workspace picker plugin: one WorkspacePicker registered into the sidebar and empty-state workspace slots",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-workspace"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-remote-access",
+        "@aethroxis/api-remotes",
+        "@aethroxis/api-session-controller",
+        "@aethroxis/api-workspace-controller",
+        "@aethroxis/client-connection",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-shortcuts",
+        "@aethroxis/client-ui-conversation",
+        "@aethroxis/client-ui-layout",
+        "@aethroxis/client-ui-renderer",
+        "@aethroxis/client-ui-session",
+        "@aethroxis/client-ui-sidebar"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/api-remote-access": "workspace:*",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-preset-registry": "workspace:*",
+    "@aethroxis/api-session-controller": "workspace:*",
+    "@aethroxis/api-workspace-controller": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-layout": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/client-ui-sidebar": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/jobs": "workspace:*",
+    "@aethroxis/schedule": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/util-workspace-path": "workspace:*",
+    "clsx": "^2.0.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@aethroxis/client-shortcuts": "workspace:*",
+    "@aethroxis/client-product-analytics": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

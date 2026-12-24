@@ -1,0 +1,1421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Aethroxis DLP3D 3D Avatar Companion</title>
+  <!-- Babylon.js CDN -->
+  <script src="https://cdn.babylonjs.com/babylon.js"></script>
+  <script src="https://cdn.babylonjs.com/loaders/babylonjs.loaders.min.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: transparent !important;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #fff;
+    }
+    html.dark, body.dark-mode {
+      background: #111218 !important;
+      color: #fff;
+    }
+    body.sidebar-mode.dark-mode,
+    body.sidebar-mode.dark-mode #renderCanvas {
+      background: #111218 !important;
+    }
+    #renderCanvas {
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+      display: block;
+      outline: none;
+      background: transparent !important;
+    }
+    #loader {
+      display: none !important;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    #loader.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(99, 102, 241, 0.2);
+      border-top-color: #6366f1;
+      border-radius: 50%;
+      animation: spin 0.9s linear infinite;
+      margin-bottom: 8px;
+    }
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    .loader-text {
+      font-size: 11px;
+      letter-spacing: 0.3px;
+      color: #4338ca;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 2px 8px;
+      border-radius: 6px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+      font-weight: 500;
+    }
+    .loader-subtext {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-top: 4px;
+    }
+    /* Dynamic speaking HUD ring */
+    #speakingIndicator {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(99, 102, 241, 0.35);
+      border-radius: 999px;
+      z-index: 10;
+      opacity: 0;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+      pointer-events: none;
+    }
+    #speakingIndicator.active {
+      opacity: 1;
+      transform: translateX(-50%) translateY(-4px);
+    }
+    .sound-bar {
+      width: 3px;
+      height: 12px;
+      background: #818cf8;
+      border-radius: 2px;
+      animation: soundPulse 0.8s ease-in-out infinite alternate;
+    }
+    .sound-bar:nth-child(2) { animation-delay: 0.2s; height: 18px; background: #6366f1; }
+    .sound-bar:nth-child(3) { animation-delay: 0.4s; height: 10px; background: #a5b4fc; }
+    .sound-bar:nth-child(4) { animation-delay: 0.1s; height: 15px; background: #818cf8; }
+    @keyframes soundPulse {
+      0% { transform: scaleY(0.4); }
+      100% { transform: scaleY(1.4); }
+    }
+    .speaking-label {
+      font-size: 11px;
+      color: #c7d2fe;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    /* Camera reset button */
+    #resetCamBtn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #cbd5e1;
+      font-size: 11px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s;
+      z-index: 10;
+      opacity: 0;
+    }
+    body:hover #resetCamBtn {
+      opacity: 0.85;
+    }
+    #resetCamBtn:hover {
+      opacity: 1;
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(99, 102, 241, 0.5);
+      color: #fff;
+    }
+    body.companion-mode {
+      -webkit-app-region: drag;
+    }
+    body.companion-mode #renderCanvas {
+      -webkit-app-region: drag;
+    }
+    body.sidebar-mode,
+    body.sidebar-mode #renderCanvas {
+      -webkit-app-region: no-drag !important;
+      background: transparent !important;
+    }
+    body.companion-mode #speakingIndicator,
+    body.companion-mode button,
+    body.companion-mode input,
+    body.companion-mode .companion-dock,
+    body.companion-mode .companion-prompt-bar,
+    body.companion-mode .companion-plus-menu,
+    body.companion-mode .companion-close-btn,
+    body.sidebar-mode #speakingIndicator,
+    body.sidebar-mode button,
+    body.sidebar-mode input,
+    body.sidebar-mode .companion-dock,
+    body.sidebar-mode .companion-prompt-bar,
+    body.sidebar-mode .companion-plus-menu,
+    body.sidebar-mode .companion-close-btn {
+      -webkit-app-region: no-drag;
+    }
+    body.companion-mode #resetCamBtn,
+    body.sidebar-mode #resetCamBtn {
+      display: none !important;
+    }
+
+    /* Floating Capsule Dock under character feet */
+    .companion-dock {
+      display: none;
+      position: absolute;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%);
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+      border-radius: 999px;
+      padding: 4px 10px;
+      z-index: 80;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease, bottom 0.2s ease;
+      -webkit-app-region: no-drag;
+    }
+    body.sidebar-mode .companion-dock,
+    body.sidebar-mode .companion-prompt-bar,
+    body.sidebar-mode .companion-notification-card,
+    body.sidebar-mode .companion-plus-menu {
+      display: none !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+    body.is-standalone:hover .companion-dock,
+    .companion-dock.keep-visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dock-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: none;
+      background: transparent;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      outline: none;
+    }
+    .dock-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .dock-divider {
+      width: 1px;
+      height: 16px;
+      background: #e2e8f0;
+    }
+    .voice-display {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #64748b;
+    }
+    #companionArrowBtn {
+      position: relative;
+    }
+    .notification-badge-dot {
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #ef4444;
+      border: 1.5px solid #ffffff;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Expandable Prompt Composer Bar (Directly BELOW the dock buttons) */
+    .companion-prompt-bar {
+      display: none;
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 350px;
+      max-width: calc(100% - 24px);
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15);
+      border-radius: 20px;
+      padding: 7px 10px;
+      align-items: center;
+      gap: 8px;
+      z-index: 85;
+      -webkit-app-region: no-drag;
+      animation: floatInPrompt 0.2s ease-out;
+    }
+    @keyframes floatInPrompt {
+      from { opacity: 0; transform: translate(-50%, 8px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .prompt-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      font-size: 13.5px;
+      color: #0f172a;
+      background: transparent;
+      font-family: inherit;
+      padding: 3px 6px;
+    }
+    .prompt-input::placeholder {
+      color: #94a3b8;
+    }
+    .prompt-send-btn {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 50%;
+      border: none !important;
+      background: #0f172a;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: bold;
+      transition: transform 0.15s, background 0.15s;
+      outline: none;
+      padding: 0;
+    }
+    .prompt-send-btn:hover {
+      background: #1e293b;
+      transform: scale(1.06);
+    }
+    .prompt-plus-btn {
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      min-height: 28px;
+      border-radius: 50%;
+      border: none !important;
+      background: #f1f5f9;
+      color: #475569;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 18px;
+      line-height: 1;
+      font-weight: 500;
+      outline: none;
+      padding: 0;
+      box-shadow: none !important;
+      transition: background 0.15s, transform 0.15s;
+    }
+    .prompt-plus-btn:hover {
+      background: #e2e8f0;
+      color: #0f172a;
+      transform: scale(1.05);
+    }
+
+    /* Notification Card (Directly BELOW the dock buttons) */
+    .companion-notification-card {
+      display: none;
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 350px;
+      max-width: calc(100% - 24px);
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.15), 0 4px 10px -2px rgba(0, 0, 0, 0.08);
+      border-radius: 18px;
+      padding: 12px 14px;
+      z-index: 85;
+      -webkit-app-region: no-drag;
+      animation: floatInPrompt 0.2s ease-out;
+    }
+    .notification-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .notification-status-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .notification-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: #0f172a;
+      flex: 1;
+    }
+    .notification-close-btn {
+      border: none;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 13px;
+      cursor: pointer;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+    }
+    .notification-close-btn:hover {
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .notification-body {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+    .notification-prompt-text {
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .follow-up-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 4px 8px;
+    }
+    .follow-up-input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      outline: none;
+      font-size: 12px;
+      color: #0f172a;
+      font-family: inherit;
+    }
+    .follow-up-send-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: #0f172a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 13px;
+      font-weight: bold;
+      padding: 0;
+      outline: none;
+    }
+
+    /* Plus Menu Dropdown (Pops up above prompt bar) */
+    .companion-plus-menu {
+      display: none;
+      position: absolute;
+      bottom: 64px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 260px;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.16);
+      padding: 6px;
+      z-index: 95;
+      -webkit-app-region: no-drag;
+      animation: floatInPrompt 0.15s ease-out;
+    }
+    .plus-header {
+      font-size: 10px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      padding: 4px 8px;
+    }
+    .plus-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      padding: 6px 8px;
+      border: none;
+      background: transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.12s;
+    }
+    .plus-item:hover {
+      background: #f1f5f9;
+    }
+    .plus-icon {
+      font-size: 15px;
+    }
+    .plus-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #0f172a;
+    }
+    .plus-sub {
+      font-size: 10px;
+      color: #64748b;
+    }
+    .plus-divider {
+      height: 1px;
+      background: #f1f5f9;
+      margin: 4px 0;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="renderCanvas"></canvas>
+
+  <!-- Floating Capsule Dock under Character -->
+  <div id="companionDock" class="companion-dock">
+    <button id="companionChatBtn" class="dock-btn" title="New Prompt" aria-label="New prompt">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+      </svg>
+    </button>
+    <div class="dock-divider"></div>
+    <div class="voice-display" title="Voice mode (Display)" aria-label="Voice mode">
+      <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
+        <rect x="2" y="5" width="2" height="6" rx="1" />
+        <rect x="6" y="2" width="2" height="12" rx="1" />
+        <rect x="10" y="4" width="2" height="8" rx="1" />
+        <rect x="14" y="6" width="2" height="4" rx="1" />
+      </svg>
+    </div>
+    <div id="companionArrowDivider" class="dock-divider"></div>
+    <button id="companionArrowBtn" class="dock-btn" title="Status & Follow-up" aria-label="Status & Follow-up">
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="4 6 8 10 12 6" />
+      </svg>
+    </button>
+  </div>
+
+  <!-- Expandable Inline Prompt Bar (Directly BELOW the dock buttons) -->
+  <div id="companionPromptBar" class="companion-prompt-bar">
+    <button id="companionPlusBtn" class="prompt-plus-btn" title="Add & Commands" type="button">+</button>
+    <input id="companionPromptInput" class="prompt-input" type="text" placeholder="Describe what you want to build..." autocomplete="off" />
+    <button id="companionSendBtn" class="prompt-send-btn" title="Send (Enter)" type="button">↑</button>
+  </div>
+
+  <!-- Notification Card (Directly BELOW the dock buttons) -->
+  <div id="companionNotificationCard" class="companion-notification-card">
+    <div class="notification-header">
+      <div id="notificationStatusIcon" class="notification-status-icon"></div>
+      <span id="notificationTitle" class="notification-title">Task Status</span>
+      <button id="notificationCloseBtn" class="notification-close-btn" title="Dismiss" type="button">✕</button>
+    </div>
+    <div class="notification-body">
+      <div id="notificationPrompt" class="notification-prompt-text"></div>
+      <div id="notificationMessage" class="notification-message-text"></div>
+    </div>
+    <div class="follow-up-row">
+      <input id="followUpInput" class="follow-up-input" type="text" placeholder="Follow up instructions..." autocomplete="off" />
+      <button id="followUpSendBtn" class="follow-up-send-btn" title="Send follow up" type="button">↑</button>
+    </div>
+  </div>
+
+  <!-- Plus Menu Dropdown -->
+  <div id="companionPlusMenu" class="companion-plus-menu">
+    <div class="plus-header">Add</div>
+    <button class="plus-item" data-token="@file">
+      <span class="plus-icon">📎</span>
+      <div>
+        <div class="plus-title">File</div>
+        <div class="plus-sub">Attach file reference</div>
+      </div>
+    </button>
+    <button class="plus-item" data-token="/goal">
+      <span class="plus-icon">🎯</span>
+      <div>
+        <div class="plus-title">Goal</div>
+        <div class="plus-sub">Set session goal</div>
+      </div>
+    </button>
+    <button class="plus-item" data-token="/plan">
+      <span class="plus-icon">📝</span>
+      <div>
+        <div class="plus-title">Plan</div>
+        <div class="plus-sub">Enter plan mode</div>
+      </div>
+    </button>
+    <div class="plus-divider"></div>
+    <div class="plus-header">Commands</div>
+    <button class="plus-item" data-token="/compact">
+      <span class="plus-icon">🔄</span>
+      <div>
+        <div class="plus-title">Compact</div>
+        <div class="plus-sub">Compact chat history</div>
+      </div>
+    </button>
+    <button class="plus-item" data-token="/permission">
+      <span class="plus-icon">🛡️</span>
+      <div>
+        <div class="plus-title">Permission</div>
+        <div class="plus-sub">Switch permissions</div>
+      </div>
+    </button>
+  </div>
+
+  <div id="loader">
+    <div class="spinner"></div>
+    <div id="loaderText" class="loader-text">Loading 3D AI Avatar...</div>
+    <div id="loaderSub" class="loader-subtext">Initializing Babylon.js 3D Engine</div>
+  </div>
+
+  <div id="speakingIndicator">
+    <div class="sound-bar"></div>
+    <div class="sound-bar"></div>
+    <div class="sound-bar"></div>
+    <div class="sound-bar"></div>
+    <span class="speaking-label">AI Speaking</span>
+  </div>
+
+  <button id="resetCamBtn" title="Reset Camera View">⟲ Reset View</button>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("renderCanvas");
+      const loader = document.getElementById("loader");
+      const loaderText = document.getElementById("loaderText");
+      const loaderSub = document.getElementById("loaderSub");
+      const speakingIndicator = document.getElementById("speakingIndicator");
+      const resetCamBtn = document.getElementById("resetCamBtn");
+
+      // Model Registry - All 6 Official DLP3D Avatars
+      const MODELS = {
+        character1: {
+          id: "character1",
+          name: "KQ-default",
+          title: "KQ-Avatar (Electro Neko)",
+          glb: "KQ-default_420.glb",
+          transitionFrame: 420,
+          hdr: null,
+          scale: 0.85,
+          yOffset: 0,
+          targetY: 0.82,
+          radius: 2.7
+        },
+        character2: {
+          id: "character2",
+          name: "Ani-default",
+          title: "Ani-Avatar (Dark Gothic)",
+          glb: "Ani-default_481.glb",
+          transitionFrame: 481,
+          hdr: null,
+          scale: 0.85,
+          yOffset: 0,
+          targetY: 0.82,
+          radius: 2.7
+        },
+        character3: {
+          id: "character3",
+          name: "HT-default",
+          title: "HT-Avatar (Pyro Ghost)",
+          glb: "HT-default_214.glb",
+          transitionFrame: 214,
+          hdr: null,
+          scale: 0.85,
+          yOffset: 0,
+          targetY: 0.82,
+          radius: 2.7
+        },
+        character4: {
+          id: "character4",
+          name: "FNN-default",
+          title: "FNN-Avatar (Hydro Archon)",
+          glb: "FNN-default_296.glb",
+          transitionFrame: 296,
+          idleTo: 391,
+          hdr: null,
+          scale: 0.85,
+          yOffset: 0,
+          targetY: 0.82,
+          radius: 2.7
+        },
+        character5: {
+          id: "character5",
+          name: "KL-default",
+          title: "KL-Avatar (Spark Knight)",
+          glb: "KL-default_214.glb",
+          transitionFrame: 214,
+          hdr: null,
+          scale: 0.95,
+          yOffset: 0,
+          targetY: 0.58,
+          radius: 2.1
+        },
+        character6: {
+          id: "character6",
+          name: "NXD-default",
+          title: "NXD-Avatar (Dendro Sage)",
+          glb: "NXD-default_321.glb",
+          transitionFrame: 321,
+          hdr: null,
+          scale: 0.95,
+          yOffset: 0,
+          targetY: 0.58,
+          radius: 2.1
+        }
+      };
+
+      let engine = null;
+      let scene = null;
+      let camera = null;
+      let currentRoot = null;
+      let currentAnim = null;
+      let currentModelId = "character1";
+      let isSpeaking = false;
+      let speakingTimer = null;
+
+      // Extract model param from query string if available
+      const urlParams = new URLSearchParams(window.location.search);
+      const queryModel = urlParams.get("model");
+      if (queryModel && MODELS[queryModel]) {
+        currentModelId = queryModel;
+      }
+      if (urlParams.get("mode") === "companion" || urlParams.get("hideControls") === "1") {
+        document.body.classList.add("companion-mode");
+      }
+      if (urlParams.get("mode") === "sidebar") {
+        document.body.classList.add("sidebar-mode");
+      }
+
+      function showLoader(text, sub) {
+        // Keep loading completely hidden for instantaneous model display
+      }
+
+      function hideLoader() {
+        loader.classList.add("hidden");
+      }
+
+      function initBabylon() {
+        if (typeof BABYLON === "undefined") {
+          loaderText.textContent = "Loading 3D Engine...";
+          setTimeout(initBabylon, 100);
+          return;
+        }
+
+        try {
+          engine = new BABYLON.Engine(canvas, true, {
+            preserveDrawingBuffer: true,
+            stencil: true,
+            antialias: true,
+            alpha: true
+          });
+          engine.setHardwareScalingLevel(1 / (window.devicePixelRatio || 1));
+          engine.hideLoadingUI();
+
+          scene = new BABYLON.Scene(engine);
+          scene.useRightHandedSystem = true;
+
+          const isInitialDark = urlParams.get("theme") === "dark" || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+          if (isInitialDark) {
+            document.documentElement.classList.add("dark");
+            document.body.classList.add("dark-mode");
+            scene.clearColor = new BABYLON.Color4(0.067, 0.071, 0.094, 1);
+          } else {
+            scene.clearColor = new BABYLON.Color4(0, 0, 0, 0);
+          }
+
+          const initialSpec = MODELS[currentModelId] || MODELS.character1;
+          const initialTargetY = initialSpec.targetY !== undefined ? initialSpec.targetY : 0.82;
+          const initialRadius = initialSpec.radius || 2.7;
+
+          // ArcRotate Camera Setup matching dlp3d.ai
+          camera = new BABYLON.ArcRotateCamera(
+            "camera",
+            BABYLON.Tools.ToRadians(90),
+            BABYLON.Tools.ToRadians(85),
+            initialRadius,
+            new BABYLON.Vector3(0, initialTargetY, 0),
+            scene
+          );
+          camera.attachControl(canvas, true);
+          camera.fov = BABYLON.Tools.ToRadians(45);
+          camera.lowerRadiusLimit = 0.8;
+          camera.upperRadiusLimit = 5.0;
+          camera.wheelPrecision = 120;
+          camera.inertia = 0.88;
+          camera.panningSensibility = 2000;
+          camera.useBouncingBehavior = false;
+          camera.upperBetaLimit = BABYLON.Tools.ToRadians(95);
+          camera.lowerBetaLimit = BABYLON.Tools.ToRadians(70);
+
+          // Balanced Lighting for anime / PBR characters
+          const hemiLight = new BABYLON.HemisphericLight(
+            "hemiLight",
+            new BABYLON.Vector3(0, 1, 0),
+            scene
+          );
+          hemiLight.intensity = 1.15;
+          hemiLight.groundColor = new BABYLON.Color3(0.65, 0.65, 0.7);
+
+          const keyLight = new BABYLON.DirectionalLight(
+            "keyLight",
+            new BABYLON.Vector3(-0.6, -1.2, 0.8),
+            scene
+          );
+          keyLight.intensity = 0.85;
+          keyLight.diffuse = new BABYLON.Color3(1, 0.98, 0.95);
+
+          const rimLight = new BABYLON.DirectionalLight(
+            "rimLight",
+            new BABYLON.Vector3(0.8, 1, -1),
+            scene
+          );
+          rimLight.intensity = 0.65;
+          rimLight.diffuse = new BABYLON.Color3(0.85, 0.9, 1);
+
+          // Subtle floating particle ambiance only if explicitly requested
+          if (urlParams.get("particles") === "true") {
+            createAmbianceParticles();
+          }
+
+          // Render loop
+          engine.runRenderLoop(() => {
+            scene.render();
+          });
+
+          // Resize handler
+          window.addEventListener("resize", () => {
+            engine.resize();
+            measureBaseModel();
+            applyScale(getEffectiveScale());
+          });
+
+          // Camera reset
+          resetCamBtn.addEventListener("click", resetCamera);
+
+          if (urlParams.get("mode") === "companion" || (window === window.top && urlParams.get("mode") !== "sidebar")) {
+            initCompanionUI();
+          }
+
+          // Load requested model
+          loadModel(currentModelId);
+
+          // Post ready message to parent
+          notifyParent({ type: "DLP3D_READY" });
+        } catch (err) {
+          console.error("Babylon initialization error:", err);
+          showLoader("3D Engine error: " + err.message, "Please refresh or check WebGL support");
+        }
+      }
+
+      function createAmbianceParticles() {
+        try {
+          const particles = new BABYLON.ParticleSystem("ambient", 120, scene);
+          const pTex = new BABYLON.Texture(
+            "https://dlp3d-ai.github.io/dlp3d.ai/img/particle_circle.png.png",
+            scene,
+            false,
+            true,
+            undefined,
+            undefined,
+            () => {}
+          );
+          particles.particleTexture = pTex;
+          particles.createBoxEmitter(
+            new BABYLON.Vector3(0, 1, 0),
+            new BABYLON.Vector3(0, -0.2, 0),
+            new BABYLON.Vector3(-2, 0, -2),
+            new BABYLON.Vector3(2, 2.5, 2)
+          );
+          particles.color1 = new BABYLON.Color4(0.4, 0.6, 1, 0.6);
+          particles.color2 = new BABYLON.Color4(0.8, 0.4, 1, 0.6);
+          particles.colorDead = new BABYLON.Color4(0.1, 0.1, 0.3, 0);
+          particles.minSize = 0.015;
+          particles.maxSize = 0.045;
+          particles.minLifeTime = 4;
+          particles.maxLifeTime = 8;
+          particles.emitRate = 18;
+          particles.minEmitPower = 0.05;
+          particles.maxEmitPower = 0.2;
+          particles.updateSpeed = 0.01;
+          particles.start();
+        } catch (e) {
+          // Non-critical ambiance
+        }
+      }
+
+      let baseModelHeight = 1.4;
+      let baseCenterY = 0.7;
+      let baseFitDistance = 1.8;
+
+      function measureBaseModel() {
+        if (!currentRoot) return;
+        const meshes = currentRoot.getChildMeshes(false);
+        let minY = Number.MAX_VALUE;
+        let maxY = -Number.MAX_VALUE;
+
+        for (const m of meshes) {
+          if (m.getBoundingInfo && m.isVisible) {
+            m.computeWorldMatrix(true);
+            const b = m.getBoundingInfo().boundingBox;
+            minY = Math.min(minY, b.minimumWorld.y);
+            maxY = Math.max(maxY, b.maximumWorld.y);
+          }
+        }
+
+        if (maxY > minY) {
+          baseModelHeight = maxY - minY;
+          baseCenterY = minY + baseModelHeight * 0.48;
+        }
+
+        const halfFov = camera.fov / 2;
+        baseFitDistance = (baseModelHeight / 2) / Math.tan(halfFov);
+      }
+
+      function applyScale(scale) {
+        if (!camera) return;
+        const s = typeof scale === "number" && !isNaN(scale) ? scale : 1.0;
+        const clampedScale = Math.max(0.8, Math.min(2.8, s));
+
+        // Fraction of canvas height the character occupies:
+        // scale 0.8 -> 42% (compact mini)
+        // scale 1.0 -> 52% (default)
+        // scale 2.8 -> 95% (full normal size, matching original GitHub repo)
+        const minFraction = 0.42;
+        const maxFraction = 0.95;
+        const t = (clampedScale - 0.8) / (2.8 - 0.8);
+        const fraction = minFraction + t * (maxFraction - minFraction);
+
+        const targetRadius = baseFitDistance / fraction;
+
+        camera.alpha = BABYLON.Tools.ToRadians(90);
+        camera.beta = BABYLON.Tools.ToRadians(86);
+        camera.setTarget(new BABYLON.Vector3(0, baseCenterY, 0));
+        camera.radius = targetRadius;
+        camera.lowerRadiusLimit = targetRadius * 0.3;
+        camera.upperRadiusLimit = targetRadius * 3.5;
+      }
+
+      function resetCamera() {
+        measureBaseModel();
+        applyScale(getEffectiveScale());
+      }
+
+      async function loadModel(modelId) {
+        const spec = MODELS[modelId] || MODELS.character1;
+        currentModelId = spec.id;
+        showLoader(`Loading ${spec.name}...`, "Streaming 3D GLB & Animations");
+
+        // Cleanup existing model
+        if (currentAnim) {
+          try {
+            currentAnim.stop();
+            currentAnim.dispose();
+          } catch (e) {}
+          currentAnim = null;
+        }
+        if (currentRoot) {
+          try {
+            currentRoot.dispose();
+          } catch (e) {}
+          currentRoot = null;
+        }
+
+        // Setup HDR environment if available
+        if (spec.hdr) {
+          try {
+            const hdrTexture = new BABYLON.EquiRectangularCubeTexture(spec.hdr, scene, 1024);
+            scene.environmentTexture = hdrTexture;
+            scene.environmentIntensity = 0.85;
+          } catch (e) {
+            console.warn("HDR texture error:", e);
+          }
+        }
+
+        // Try local path first, fallback to remote CDN
+        const candidatePaths = [
+          "/dlp3d/characters/",
+          "https://dlp3d-ai.github.io/dlp3d.ai/characters/"
+        ];
+
+        let loaded = false;
+        let lastErr = null;
+
+        for (const basePath of candidatePaths) {
+          try {
+            const result = await BABYLON.SceneLoader.ImportMeshAsync(
+              "",
+              basePath,
+              spec.glb,
+              scene
+            );
+
+            const root = new BABYLON.TransformNode("characterRoot", scene);
+            result.meshes.forEach(mesh => {
+              if (mesh && !mesh.parent) {
+                mesh.parent = root;
+              }
+            });
+            currentRoot = root;
+
+            const primaryMesh = result.meshes[0];
+            if (primaryMesh) {
+              primaryMesh.position = BABYLON.Vector3.Zero();
+              const s = spec.scale || 0.85;
+              primaryMesh.scaling = new BABYLON.Vector3(s, s, s);
+              primaryMesh.position.y = spec.yOffset || 0;
+            }
+
+            const effScale = getEffectiveScale();
+            root.scaling = new BABYLON.Vector3(effScale, effScale, effScale);
+
+            // Setup Entrance + Idle Animation Loop
+            if (result.animationGroups && result.animationGroups.length > 0) {
+              const anim = result.animationGroups[0];
+              const totalFrames = anim.to;
+              const transitionFrame = spec.transitionFrame || Math.floor(totalFrames * 0.4);
+
+              anim.play(false);
+              anim.setWeightForAllAnimatables(1);
+              anim.to = transitionFrame;
+
+              const idleEnd = spec.idleTo || totalFrames;
+              const onEntranceEnd = () => {
+                anim.onAnimationGroupEndObservable.removeCallback(onEntranceEnd);
+                anim.from = transitionFrame;
+                anim.to = idleEnd;
+                anim.play(true); // Loop idle
+              };
+              anim.onAnimationGroupEndObservable.add(onEntranceEnd);
+              currentAnim = anim;
+            }
+
+            loaded = true;
+            resetCamera();
+            hideLoader();
+            notifyParent({ type: "MODEL_LOADED", modelId: spec.id });
+            break;
+          } catch (err) {
+            lastErr = err;
+            console.warn(`Failed loading from ${basePath}${spec.glb}:`, err);
+          }
+        }
+
+        if (!loaded) {
+          showLoader(`Failed to load ${spec.name}`, lastErr?.message || "Check network connection");
+        }
+      }
+
+      function setSpeaking(speaking, durationMs) {
+        isSpeaking = !!speaking;
+        if (isSpeaking) {
+          speakingIndicator.classList.add("active");
+          if (speakingTimer) clearTimeout(speakingTimer);
+          if (durationMs && durationMs > 0) {
+            speakingTimer = setTimeout(() => {
+              setSpeaking(false);
+            }, durationMs);
+          }
+        } else {
+          speakingIndicator.classList.remove("active");
+          if (speakingTimer) {
+            clearTimeout(speakingTimer);
+            speakingTimer = null;
+          }
+        }
+      }
+
+      function notifyParent(data) {
+        if (window.parent && window.parent !== window) {
+          window.parent.postMessage(data, "*");
+        }
+      }
+
+      function getEffectiveScale() {
+        try {
+          const s = localStorage.getItem("dsh.mini-pets.scale");
+          if (s) {
+            const parsed = parseFloat(s);
+            if (!isNaN(parsed) && parsed >= 0.6 && parsed <= 3.2) return parsed;
+          }
+        } catch (e) {}
+        const qScale = urlParams.get("scale");
+        if (qScale) {
+          const parsed = parseFloat(qScale);
+          if (!isNaN(parsed) && parsed >= 0.6 && parsed <= 3.2) return parsed;
+        }
+        return 1.0;
+      }
+
+      function initCompanionUI() {
+        document.body.classList.add("is-standalone");
+        try {
+          localStorage.setItem("dsh.mini-pets.window-open", "true");
+        } catch (e) {}
+
+        const dock = document.getElementById("companionDock");
+        const chatBtn = document.getElementById("companionChatBtn");
+        const arrowBtn = document.getElementById("companionArrowBtn");
+        const arrowDiv = document.getElementById("companionArrowDivider");
+        const promptBar = document.getElementById("companionPromptBar");
+        const promptInput = document.getElementById("companionPromptInput");
+        const sendBtn = document.getElementById("companionSendBtn");
+        const plusBtn = document.getElementById("companionPlusBtn");
+        const plusMenu = document.getElementById("companionPlusMenu");
+        const notifCard = document.getElementById("companionNotificationCard");
+        const notifTitle = document.getElementById("notificationTitle");
+        const notifIcon = document.getElementById("notificationStatusIcon");
+        const notifPrompt = document.getElementById("notificationPrompt");
+        const notifMsg = document.getElementById("notificationMessage");
+        const notifClose = document.getElementById("notificationCloseBtn");
+        const followInput = document.getElementById("followUpInput");
+        const followSend = document.getElementById("followUpSendBtn");
+
+        let isNotificationOpen = false;
+        let hasUnreadNotification = false;
+        let lastPrompt = "";
+        let currentStatus = { status: "idle", message: "Ready for your instructions!", running: false };
+
+        if (dock) dock.style.display = "flex";
+        if (arrowBtn) arrowBtn.style.display = "flex";
+        if (arrowDiv) arrowDiv.style.display = "block";
+
+        function updateArrowButton() {
+          if (!arrowBtn) return;
+          if (hasUnreadNotification) {
+            arrowBtn.innerHTML = `
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <path d="M8 2a3 3 0 00-3 3v2.2a2 2 0 01-.6 1.4L3.2 9.8A1 1 0 004 11.5h8a1 1 0 00.8-1.7l-1.2-1.2a2 2 0 01-.6-1.4V5a3 3 0 00-3-3z"/>
+                <path d="M6.5 12.5a1.5 1.5 0 003 0"/>
+              </svg>
+              <span class="notification-badge-dot"></span>
+            `;
+            arrowBtn.title = "Unread Notification";
+          } else if (isNotificationOpen) {
+            arrowBtn.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 10 8 6 12 10" />
+              </svg>
+            `;
+            arrowBtn.title = "Hide Notification";
+          } else {
+            arrowBtn.innerHTML = `
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="4 6 8 10 12 6" />
+              </svg>
+            `;
+            arrowBtn.title = "View Status & Follow-up";
+          }
+        }
+
+        function renderNotificationCard() {
+          if (!notifCard) return;
+          if (notifTitle) {
+            notifTitle.textContent = currentStatus.status === "error"
+              ? "Task Blocked / Error"
+              : currentStatus.running
+              ? "Executing Task..."
+              : "Task Status";
+          }
+          if (notifIcon) {
+            if (currentStatus.status === "error") {
+              notifIcon.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="#ef4444" aria-hidden="true">
+                  <circle cx="8" cy="8" r="8" fill="#ef4444" />
+                  <text x="8" y="11" text-anchor="middle" fill="#fff" font-size="10" font-weight="bold">!</text>
+                </svg>
+              `;
+            } else if (currentStatus.running) {
+              notifIcon.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="#6366f1" aria-hidden="true">
+                  <circle cx="8" cy="8" r="8" fill="#6366f1" />
+                  <circle cx="8" cy="8" r="4" fill="#ffffff" />
+                </svg>
+              `;
+            } else {
+              notifIcon.innerHTML = `
+                <svg width="16" height="16" viewBox="0 0 16 16" fill="#22c55e" aria-hidden="true">
+                  <circle cx="8" cy="8" r="8" fill="#22c55e" />
+                  <path d="M5 8.2l2 2 4-4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              `;
+            }
+          }
+          if (notifPrompt) {
+            notifPrompt.textContent = lastPrompt ? `"${lastPrompt}"` : "";
+            notifPrompt.style.display = lastPrompt ? "block" : "none";
+          }
+          if (notifMsg) {
+            notifMsg.textContent = currentStatus.message || "Ready for your instructions!";
+          }
+        }
+
+        // Toggle prompt bar (Opens directly BELOW the dock)
+        if (chatBtn && promptBar) {
+          chatBtn.addEventListener("click", () => {
+            const isShown = promptBar.style.display === "flex";
+            promptBar.style.display = isShown ? "none" : "flex";
+            if (plusMenu) plusMenu.style.display = "none";
+            if (!isShown) {
+              if (notifCard) notifCard.style.display = "none";
+              isNotificationOpen = false;
+              updateArrowButton();
+              dock.classList.add("keep-visible");
+              setTimeout(() => { if (promptInput) promptInput.focus(); }, 60);
+            } else {
+              if (!isNotificationOpen) dock.classList.remove("keep-visible");
+            }
+          });
+        }
+
+        // Toggle notification card (Opens directly BELOW the dock)
+        if (arrowBtn && notifCard) {
+          arrowBtn.addEventListener("click", () => {
+            isNotificationOpen = !isNotificationOpen;
+            if (isNotificationOpen) {
+              hasUnreadNotification = false;
+              if (promptBar) promptBar.style.display = "none";
+              if (plusMenu) plusMenu.style.display = "none";
+              renderNotificationCard();
+              notifCard.style.display = "block";
+              dock.classList.add("keep-visible");
+              setTimeout(() => { if (followInput) followInput.focus(); }, 60);
+            } else {
+              notifCard.style.display = "none";
+              if (promptBar && promptBar.style.display !== "flex") {
+                dock.classList.remove("keep-visible");
+              }
+            }
+            updateArrowButton();
+          });
+        }
+
+        if (notifClose && notifCard) {
+          notifClose.addEventListener("click", () => {
+            isNotificationOpen = false;
+            notifCard.style.display = "none";
+            if (promptBar && promptBar.style.display !== "flex") {
+              dock.classList.remove("keep-visible");
+            }
+            updateArrowButton();
+          });
+        }
+
+        if (plusBtn && plusMenu) {
+          plusBtn.addEventListener("click", (e) => {
+            e.stopPropagation();
+            const isOpen = plusMenu.style.display === "block";
+            plusMenu.style.display = isOpen ? "none" : "block";
+          });
+        }
+
+        if (plusMenu && promptInput) {
+          plusMenu.querySelectorAll(".plus-item").forEach(item => {
+            item.addEventListener("click", () => {
+              const token = item.getAttribute("data-token");
+              if (token) {
+                promptInput.value = (promptInput.value ? promptInput.value + " " : "") + token + " ";
+                promptInput.focus();
+              }
+              plusMenu.style.display = "none";
+            });
+          });
+        }
+
+        function doSubmitText(text) {
+          const trimmed = text.trim();
+          if (!trimmed) return;
+
+          lastPrompt = trimmed;
+          currentStatus = {
+            status: "thinking",
+            message: `Thinking:\n"${trimmed.slice(0, 45)}${trimmed.length > 45 ? "..." : ""}"`,
+            running: true
+          };
+
+          if (window.opener) {
+            window.opener.postMessage({ type: "aethroxis:avatar-user-prompt", text: trimmed }, "*");
+          }
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: "aethroxis:avatar-user-prompt", text: trimmed }, "*");
+          }
+          try {
+            localStorage.setItem("dsh.mini-pets.prompt-event", JSON.stringify({ text: trimmed, time: Date.now() }));
+            localStorage.setItem("dsh.mini-pets.hasSentChat", "true");
+          } catch (e) {}
+
+          if (promptInput) promptInput.value = "";
+          if (followInput) followInput.value = "";
+          if (promptBar) promptBar.style.display = "none";
+          if (plusMenu) plusMenu.style.display = "none";
+          if (notifCard) notifCard.style.display = "none";
+          isNotificationOpen = false;
+          hasUnreadNotification = false;
+          updateArrowButton();
+          dock.classList.remove("keep-visible");
+        }
+
+        if (sendBtn) {
+          sendBtn.addEventListener("click", () => {
+            if (promptInput) doSubmitText(promptInput.value);
+          });
+        }
+        if (promptInput) {
+          promptInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              doSubmitText(promptInput.value);
+            }
+          });
+        }
+
+        if (followSend) {
+          followSend.addEventListener("click", () => {
+            if (followInput) doSubmitText(followInput.value);
+          });
+        }
+        if (followInput) {
+          followInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" && !e.shiftKey) {
+              e.preventDefault();
+              doSubmitText(followInput.value);
+            }
+          });
+        }
+
+        updateArrowButton();
+
+        window.addEventListener("beforeunload", () => {
+          try {
+            localStorage.setItem("dsh.mini-pets.window-open", "false");
+          } catch (e) {}
+        });
+
+        window.addEventListener("storage", (e) => {
+          if (e.key === "dsh.mini-pets.command" && e.newValue) {
+            try {
+              const cmd = JSON.parse(e.newValue);
+              if (cmd.action === "close") {
+                window.close();
+              }
+            } catch (err) {}
+          } else if (e.key === "dsh.mini-pets.activeModel" && e.newValue) {
+            if (MODELS[e.newValue] && e.newValue !== currentModelId) {
+              loadModel(e.newValue);
+            }
+          } else if (e.key === "dsh.mini-pets.scale" && e.newValue) {
+            const sc = parseFloat(e.newValue);
+            if (!isNaN(sc)) {
+              applyScale(sc);
+            }
+          } else if (e.key === "dsh.mini-pets.session-status" && e.newValue) {
+            try {
+              const st = JSON.parse(e.newValue);
+              currentStatus = st;
+              if (st.running) {
+                // Task is currently running
+              } else {
+                // Task finished or error occurred
+                hasUnreadNotification = true;
+                updateArrowButton();
+                if (isNotificationOpen) {
+                  renderNotificationCard();
+                }
+              }
+            } catch (err) {}
+          }
+        });
+      }
+
+      // Handle messages from host React panel
+      window.addEventListener("message", (e) => {
+        const msg = e.data;
+        if (!msg || typeof msg !== "object") return;
+
+        switch (msg.type) {
+          case "SET_MODEL":
+            if (msg.modelId && MODELS[msg.modelId] && msg.modelId !== currentModelId) {
+              loadModel(msg.modelId);
+            }
+            break;
+
+          case "SET_SCALE":
+            if (typeof msg.scale === "number") {
+              applyScale(msg.scale);
+            }
+            break;
+
+          case "SPEAK_START":
+          case "COMPANION_SPEAK_START":
+            setSpeaking(true, msg.durationMs);
+            break;
+
+          case "SPEAK_STOP":
+          case "COMPANION_SPEAK_STOP":
+            setSpeaking(false);
+            break;
+
+          case "SET_THEME":
+            if (msg.isDark) {
+              document.documentElement.classList.add("dark");
+              document.body.classList.add("dark-mode");
+              if (scene) scene.clearColor = new BABYLON.Color4(0.067, 0.071, 0.094, 1);
+            } else {
+              document.documentElement.classList.remove("dark");
+              document.body.classList.remove("dark-mode");
+              if (scene) scene.clearColor = new BABYLON.Color4(0, 0, 0, 0);
+            }
+            break;
+
+          case "RESET_CAMERA":
+            resetCamera();
+            break;
+        }
+      });
+
+      // Start initialization
+      initBabylon();
+    })();
+  </script>
+</body>
+</html>

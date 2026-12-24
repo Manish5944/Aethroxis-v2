@@ -1,0 +1,102 @@
+{
+  "name": "@aethroxis/session-reference",
+  "description": "Cross-session snapshot references and durable untrusted model context (ctx.sessionReferenceResolver)",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/context/session-reference"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "zod": "4.4.3"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/compaction": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/output-retention": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-projection-cache": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/spill": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@aethroxis/spill": {
+      "optional": true
+    },
+    "@aethroxis/session-projection-cache": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/cordis-plugin-include": "workspace:~",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/compaction": "workspace:*",
+    "@aethroxis/fs-local": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/output-retention": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-projection-cache": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/session-query-sqlite": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/spill": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/spill-local": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/tool-fs": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/working-directory": "workspace:*"
+  }
+}

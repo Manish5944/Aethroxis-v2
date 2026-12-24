@@ -1,0 +1,46 @@
+{
+  "name": "@aethroxis/attachment-local",
+  "description": "Private content-addressed AETHROXIS_HOME attachment storage",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/attachment/attachment-local"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/home-paths": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@aethroxis/lazy-require": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "sharp": "0.35.5"
+  },
+  "devDependencies": {
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/home-paths": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "name": "@aethroxis/client-test-runtime",
+  "description": "Browser test runtimes: a jsdom slot bench with test-owned Session and Workspace doubles, and a whole-client tier that boots the web roster through the production bootClient over an endpoint-named Remote mock",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/test-support/client-runtime"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.3",
+    "js-yaml": "^4.3.2",
+    "vitest": "^4.1.11"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/cordis-plugin-include": "workspace:~",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/api-gateway": "workspace:*",
+    "@aethroxis/api-session-controller": "workspace:*",
+    "@aethroxis/api-workspace-controller": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-hmr": "workspace:*",
+    "@aethroxis/client-modules": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-ui-chat": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/client-ui-settings": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/client-web": "workspace:*",
+    "@aethroxis/remote-mock": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/cordis-plugin-include": "workspace:~",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/api-gateway": "workspace:*",
+    "@aethroxis/api-remote-access": "workspace:*",
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/api-session-controller": "workspace:*",
+    "@aethroxis/api-workspace-controller": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/base": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-hmr": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-modules": "workspace:*",
+    "@aethroxis/client-store": "workspace:*",
+    "@aethroxis/client-ui-chat": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-layout": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-session": "workspace:*",
+    "@aethroxis/client-ui-settings": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/client-ui-workspace": "workspace:*",
+    "@aethroxis/client-web": "workspace:*",
+    "@aethroxis/remote-mock": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/settings": "workspace:*",
+    "@aethroxis/subagent": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/web-app": "workspace:*",
+    "@types/js-yaml": "^4.0.9",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

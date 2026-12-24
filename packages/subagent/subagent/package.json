@@ -1,0 +1,139 @@
+{
+  "name": "@aethroxis/subagent",
+  "description": "Abstract subagent seam (ctx.subagents): named-provider registry for delegating to child agents",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/subagent/subagent"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./internal": {
+      "types": "./lib/types/internal.d.ts",
+      "default": "./lib/types/internal.js"
+    },
+    "./client": {
+      "types": "./lib/types/client.d.ts",
+      "default": "./lib/types/client.js"
+    },
+    "./typert": {
+      "types": "./lib/typert.host.d.ts",
+      "default": "./lib/typert.host.js"
+    },
+    "./remote": {
+      "types": "./lib/typert.remote-client.d.ts",
+      "default": "./lib/typert.remote-client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/typert.host.js",
+    "lib/typert.host.d.ts",
+    "lib/typert.remote-client.js",
+    "lib/typert.remote-client.d.ts"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/chunked-list": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~",
+    "zod": "4.4.3"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-preset-registry": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/sandbox": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/user-approval": "workspace:*",
+    "@aethroxis/util-time": "workspace:*",
+    "@aethroxis/permission-presets": "workspace:*",
+    "@aethroxis/workspace": "workspace:*",
+    "@aethroxis/working-directory": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@aethroxis/agent-preset-registry": {
+      "optional": true
+    },
+    "@aethroxis/permission-presets": {
+      "optional": true
+    },
+    "@aethroxis/sandbox": {
+      "optional": true
+    },
+    "@aethroxis/sandbox-policy": {
+      "optional": true
+    },
+    "@aethroxis/session-persistence": {
+      "optional": true
+    },
+    "@aethroxis/session-projection": {
+      "optional": true
+    },
+    "@aethroxis/session-query": {
+      "optional": true
+    },
+    "@aethroxis/workspace": {
+      "optional": true
+    },
+    "@aethroxis/user-approval": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-preset-registry": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/sandbox": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/typert-protocol": "workspace:*",
+    "@aethroxis/user-approval": "workspace:*",
+    "@aethroxis/util-time": "workspace:*",
+    "@aethroxis/permission-presets": "workspace:*",
+    "@aethroxis/workspace": "workspace:*",
+    "@aethroxis/cordis-plugin-include": "workspace:~",
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/fs-sandbox": "workspace:*",
+    "@aethroxis/tool-fs": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/working-directory": "workspace:*"
+  }
+}

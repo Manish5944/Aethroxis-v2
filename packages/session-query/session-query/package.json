@@ -1,0 +1,65 @@
+{
+  "name": "@aethroxis/session-query",
+  "description": "Combined session query service contract with concrete reads, traces, and filters",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/session-query/session-query"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/tool-todo": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-projection-cache": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "peerDependenciesMeta": {
+    "@aethroxis/session-persistence": {
+      "optional": true
+    },
+    "@aethroxis/session-projection": {
+      "optional": true
+    },
+    "@aethroxis/session-projection-cache": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/tool-todo": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-projection-cache": "workspace:*",
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "dependencies": {
+    "@aethroxis/session-format-catalog": "workspace:*"
+  }
+}

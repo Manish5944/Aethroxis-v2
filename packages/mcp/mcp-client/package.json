@@ -1,0 +1,106 @@
+{
+  "name": "@aethroxis/mcp-client",
+  "description": "MCP client bridge: connects to MCP servers and registers their tools on ctx.tools",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/mcp/mcp-client"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./types": {
+      "types": "./lib/types/types.d.ts",
+      "default": "./lib/types/types.js"
+    },
+    "./src/*": "./src/*",
+    "./locale/*.json": "./locale/*.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/types/**/*.js",
+    "lib/types/**/*.d.ts",
+    "lib/types/**/*.d.ts.map",
+    "lib/**/*.js.map",
+    "src"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/attachment-local": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/subprocess": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/mcp-resources": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/credentials": "workspace:*",
+    "@aethroxis/authorization": "workspace:*",
+    "@aethroxis/host-webserver": "workspace:*",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/output-retention": "workspace:*"
+  },
+  "dependencies": {
+    "@aethroxis/schemastery": "workspace:~",
+    "@modelcontextprotocol/client": "2.2.0",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/brand": "workspace:*",
+    "@modelcontextprotocol/core": "2.2.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/attachment": "workspace:*",
+    "@aethroxis/attachment-local": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/scope": "workspace:*",
+    "@aethroxis/subprocess": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@modelcontextprotocol/server-everything": "^2026.8.31",
+    "@modelcontextprotocol/server-filesystem": "^2026.8.31",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/http-proxy": "workspace:*",
+    "@modelcontextprotocol/server": "2.2.0",
+    "@modelcontextprotocol/node": "2.0.0",
+    "@aethroxis/mcp-resources": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/credentials": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/authorization": "workspace:*",
+    "@aethroxis/host-webserver": "workspace:*",
+    "@aethroxis/credentials-local": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-loop-testkit": "workspace:*",
+    "@aethroxis/output-retention": "workspace:*"
+  },
+  "peerDependenciesMeta": {
+    "@aethroxis/mcp-resources": {
+      "optional": true
+    },
+    "@aethroxis/system-prompt": {
+      "optional": true
+    },
+    "@aethroxis/authorization": {
+      "optional": true
+    },
+    "@aethroxis/host-webserver": {
+      "optional": true
+    }
+  }
+}

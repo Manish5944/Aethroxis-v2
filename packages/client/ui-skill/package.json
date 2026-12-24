@@ -1,0 +1,80 @@
+{
+  "name": "@aethroxis/client-ui-skill",
+  "description": "Web skill references and the dedicated skill tool row",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/client/ui-skill"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "types": "./lib/types/client/index.d.ts",
+      "default": "./lib/client.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json"
+  },
+  "aethroxis": {
+    "client": {
+      "inject": [
+        "@aethroxis/api-session-controller",
+        "@aethroxis/client-locale",
+        "@aethroxis/client-ui-conversation",
+        "@aethroxis/client-ui-renderer",
+        "@aethroxis/client-ui-tool",
+        "@aethroxis/client-ui-input-trigger",
+        "@aethroxis/api-remotes",
+        "@aethroxis/client-ui-sidebar-right"
+      ],
+      "platform": "web"
+    }
+  },
+  "scripts": {
+    "bundle": "tsdown",
+    "watch": "tsdown --watch"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/api-remotes": "workspace:*",
+    "@aethroxis/api-session-controller": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/client-locale": "workspace:*",
+    "@aethroxis/client-test-runtime": "workspace:*",
+    "@aethroxis/client-ui-conversation": "workspace:*",
+    "@aethroxis/client-ui-primitives": "workspace:*",
+    "@aethroxis/client-ui-input-trigger": "workspace:*",
+    "@aethroxis/client-ui-renderer": "workspace:*",
+    "@aethroxis/client-ui-slots": "workspace:*",
+    "@aethroxis/client-ui-tool": "workspace:*",
+    "@aethroxis/plugin-manager": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@testing-library/react": "^16.3.3",
+    "@aethroxis/cordis": "workspace:~",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "@aethroxis/client-ui-sidebar-right": "workspace:*",
+    "@aethroxis/util-values": "workspace:*",
+    "@aethroxis/util-workspace-path": "workspace:*"
+  },
+  "files": [
+    "locale/*.json",
+    "lib/index.js",
+    "lib/client.js",
+    "lib/types/**/*.d.ts"
+  ]
+}

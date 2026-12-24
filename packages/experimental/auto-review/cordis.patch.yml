@@ -1,0 +1,3 @@
+- insert:
+    - id: auto-review
+      name: '@aethroxis/experimental-auto-review'

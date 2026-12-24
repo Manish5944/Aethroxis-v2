@@ -1,0 +1,36 @@
+# Minimal tool-pwsh composition: real app boot path, real pwsh executor, real
+# foreground + background tool calls; driven by the package's loader.spec.ts.
+- id: system-prompt
+  name: '@aethroxis/system-prompt'
+
+- id: fs
+  name: '@aethroxis/fs-local'
+
+- id: session-projections
+  name: '@aethroxis/session-projection'
+
+- id: working-directory
+  name: '@aethroxis/working-directory'
+
+- id: tools
+  name: '@aethroxis/tools'
+
+- id: subprocess
+  name: '@aethroxis/subprocess-local'
+
+- id: bash
+  name: '@aethroxis/pwsh-local'
+  config:
+    graceMs: 200
+
+- id: shell-env
+  name: '@aethroxis/shell-env'
+
+- id: tasks
+  name: '@aethroxis/jobs-local'
+
+- id: tool-jobs
+  name: '@aethroxis/tool-jobs'
+
+- id: tool-pwsh
+  name: '@aethroxis/tool-pwsh'

@@ -1,0 +1,242 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  color: var(--dsw-alias-label-primary);
+}
+
+.headerRow {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+}
+
+.intro {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.countBadge {
+  font-size: 12px;
+  font-weight: 500;
+  padding: 3px 8px;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-field-fill, rgba(0, 0, 0, 0.04));
+  color: var(--dsw-alias-label-secondary);
+}
+
+.searchWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.searchIcon {
+  position: absolute;
+  left: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--dsw-alias-label-tertiary);
+  pointer-events: none;
+}
+
+.searchField {
+  width: 100%;
+  height: 42px;
+  box-sizing: border-box;
+  padding: 0 38px 0 42px;
+  font-size: 14px;
+  border-radius: 9999px;
+  corner-shape: round;
+  border: 0.5px solid var(--dsw-alias-border-l3, rgba(0, 0, 0, 0.14));
+  background: var(--dsw-alias-bg-surface, transparent);
+  color: var(--dsw-alias-label-primary);
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+:global([data-theme='dark']) .searchField {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.14);
+}
+
+.searchField:focus,
+.searchField:focus-visible {
+  border-color: rgba(0, 0, 0, 0.24);
+  outline: none;
+  box-shadow: none;
+}
+
+:global([data-theme='dark']) .searchField:focus,
+:global([data-theme='dark']) .searchField:focus-visible {
+  border-color: rgba(255, 255, 255, 0.28);
+}
+
+.searchField::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.searchClear {
+  position: absolute;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 50%;
+  corner-shape: round;
+}
+
+.searchClear:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.modelList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 4px;
+}
+
+.providerGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke, rgba(0, 0, 0, 0.08));
+  background: var(--dsw-alias-settings-card-fill, #ffffff);
+  border-radius: var(--dsw-radius-md);
+}
+
+.providerHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 2px 4px 6px;
+}
+
+.providerMeta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.providerName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+}
+
+.planBadge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 7px;
+  border-radius: 9999px;
+  background: var(--dsw-alias-field-fill, rgba(59, 130, 246, 0.12));
+  color: var(--dsw-alias-accent-primary, #3b82f6);
+}
+
+.providerModels {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.providerModelsDisabled {
+  opacity: 0.55;
+}
+
+.modelCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 0.5px solid var(--dsw-alias-settings-card-stroke, rgba(0, 0, 0, 0.08));
+  background: var(--dsw-alias-settings-card-fill, #ffffff);
+  border-radius: var(--dsw-radius-md);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.modelCard:hover {
+  border-color: var(--dsw-alias-accent-primary, #3b82f6);
+}
+
+.modelInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.modelNameRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.modelName {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dsw-alias-label-primary);
+}
+
+.reasoningBadge {
+  font-size: 11px;
+  font-weight: 500;
+  padding: 1px 6px;
+  border-radius: 4px;
+  background: rgba(168, 85, 247, 0.12);
+  color: #a855f7;
+}
+
+.modelId {
+  font-size: 12px;
+  font-family: var(--dsw-font-code, monospace);
+  color: var(--dsw-alias-label-tertiary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.modelToggle {
+  flex-shrink: 0;
+}
+
+.emptyState {
+  padding: 32px 16px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--dsw-alias-label-tertiary);
+}

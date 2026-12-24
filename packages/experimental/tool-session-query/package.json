@@ -1,0 +1,61 @@
+{
+  "name": "@aethroxis/tool-session-query",
+  "description": "Workspace-authorized model-facing session history search, trace, and event read tools",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/experimental/tool-session-query"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/tools": "workspace:*"
+  },
+  "dependencies": {
+    "@aethroxis/brand": "workspace:*",
+    "@aethroxis/schemastery": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-persistence": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-query": "workspace:*",
+    "@aethroxis/session-query-sqlite": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/timeout": "workspace:*",
+    "@aethroxis/tool-call-timeout-policy": "workspace:*",
+    "@aethroxis/tools": "workspace:*"
+  }
+}

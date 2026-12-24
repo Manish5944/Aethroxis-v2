@@ -1,0 +1,78 @@
+{
+  "name": "@aethroxis/sdk-minimal",
+  "description": "The standalone minimal SDK profile bundle: JSON-RPC, one DeepSeek adapter, persistent shell, and JSONL sessions",
+  "version": "0.2.1-rc.2",
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/deepseek-ai/deepseek-harness.git",
+    "directory": "packages/bundle/sdk-minimal"
+  },
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/types/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/types/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./src/*": "./src/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "lib/index.js",
+    "cordis.patch.yml",
+    "lib/types/**/*.d.ts"
+  ],
+  "license": "MIT",
+  "aethroxis": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dependencies": {
+    "@aethroxis/cordis-plugin-timer": "workspace:~",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/agent-loop": "workspace:*",
+    "@aethroxis/attachment-local": "workspace:*",
+    "@aethroxis/compaction-basic": "workspace:*",
+    "@aethroxis/compaction-image-offload": "workspace:*",
+    "@aethroxis/deepseek-llm-api-extensions": "workspace:*",
+    "@aethroxis/jobs-local": "workspace:*",
+    "@aethroxis/llm": "workspace:*",
+    "@aethroxis/llm-deepseek-api-key": "workspace:*",
+    "@aethroxis/llm-retry": "workspace:*",
+    "@aethroxis/mcp-resources": "workspace:*",
+    "@aethroxis/plugin-package-inventory-deepseek": "workspace:*",
+    "@aethroxis/sandbox-local": "workspace:*",
+    "@aethroxis/sandbox-policy": "workspace:*",
+    "@aethroxis/sdk-app": "workspace:*",
+    "@aethroxis/sdk-jsonrpc-server": "workspace:*",
+    "@aethroxis/session": "workspace:*",
+    "@aethroxis/session-log-deepseek": "workspace:*",
+    "@aethroxis/session-persistence-jsonl": "workspace:*",
+    "@aethroxis/session-projection": "workspace:*",
+    "@aethroxis/session-title": "workspace:*",
+    "@aethroxis/subprocess-local": "workspace:*",
+    "@aethroxis/system-prompt": "workspace:*",
+    "@aethroxis/terminal": "workspace:*",
+    "@aethroxis/terminal-bash": "workspace:*",
+    "@aethroxis/token-meter": "workspace:*",
+    "@aethroxis/tool-bash-persistent": "workspace:*",
+    "@aethroxis/tool-fs": "workspace:*",
+    "@aethroxis/tool-pwsh-persistent": "workspace:*",
+    "@aethroxis/tools": "workspace:*",
+    "@aethroxis/working-directory": "workspace:*",
+    "@aethroxis/tool-working-directory": "workspace:*",
+    "@aethroxis/fs-local": "workspace:*"
+  },
+  "peerDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis": "workspace:~"
+  }
+}

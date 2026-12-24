@@ -1,0 +1,6 @@
+# Custom plugin markets: the Host service that reads the index sources the
+# user configures.
+- insert:
+    - id: plugin-market
+      name: '@aethroxis/plugin-market'
+      disabled: !!js "!ctx.get('profileContext')"

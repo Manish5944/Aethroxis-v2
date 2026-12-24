@@ -1,0 +1,35 @@
+{
+  "name": "@aethroxis/desktop-host",
+  "description": "Private Node-mode host process for the Electron desktop application",
+  "version": "0.2.1-rc.2",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "main": "lib/index.js",
+  "files": [
+    "lib/index.js",
+    "lib/cli.js"
+  ],
+  "dependencies": {
+    "koffi": "3.1.1",
+    "@deepseek-ai/libreoffice-kit": "^0.1.5",
+    "@aethroxis/cordis": "workspace:~",
+    "@aethroxis/cli": "workspace:*",
+    "@aethroxis/agent": "workspace:*",
+    "@aethroxis/app-boot": "workspace:*",
+    "@aethroxis/client-connection": "workspace:*",
+    "@aethroxis/host-webserver": "workspace:*",
+    "@aethroxis/home-paths": "workspace:*",
+    "@aethroxis/jobs": "workspace:*",
+    "@aethroxis/schedule": "workspace:*",
+    "@aethroxis/tool-workspace-dependencies": "workspace:*",
+    "@aethroxis/skill-office": "workspace:*",
+    "@aethroxis/deepseek-account": "workspace:*",
+    "@aethroxis/workspace": "workspace:*"
+  },
+  "devDependencies": {
+    "@aethroxis/cordis-plugin-loader": "workspace:~",
+    "@aethroxis/cordis-plugin-include": "workspace:~",
+    "@aethroxis/skill": "workspace:*"
+  }
+}

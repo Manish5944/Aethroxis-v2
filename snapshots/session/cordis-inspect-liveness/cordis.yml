@@ -1,0 +1,41 @@
+- id: agent-default-model
+  name: '@aethroxis/agent-default-model'
+  config:
+    provider: deepseek-official
+    model: deepseek-v4-pro
+
+- id: session-persistence-jsonl
+  name: '@aethroxis/session-persistence-jsonl'
+  config:
+    root: !!js dshHomePath('sessions')
+    compression: !!js 'process.env.AETHROXIS_SNAPSHOT === undefined ? ''zstd'' : ''none'''
+
+- id: agent-instructions
+  name: '@aethroxis/agent-instructions'
+  config:
+    maxBytes: 65536
+
+- id: tools
+  name: '@aethroxis/tools'
+  config:
+    mode: native
+
+- id: system-prompt
+  name: '@aethroxis/system-prompt'
+  config:
+    personaPrefix: |
+      You are a coding assistant powered by the {{model}} model.
+
+      Verify your work by running the code or tests. Keep answers brief and factual.
+
+- insert:
+    - id: cordis-host-runner
+      name: '@aethroxis/cordis-host-runner'
+      config:
+        clientInspectTimeoutMs: 100
+    - id: cordis-inspect-providers
+      name: '@aethroxis/tool-cordis/host'
+    - id: tool-cordis
+      name: '@aethroxis/tool-cordis'
+    - id: client-inspect-liveness-fixture
+      name: ./client-fixture.mjs
