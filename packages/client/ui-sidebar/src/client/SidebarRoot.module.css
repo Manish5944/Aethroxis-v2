@@ -93,7 +93,7 @@
 }
 
 .navButton:hover:not(:disabled) {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
   color: var(--dsw-alias-label-primary);
 }
 
@@ -326,7 +326,7 @@
 }
 
 .iconButton:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
 }
 
 /* The toggle is flush with .logoRow, which clips its own overflow, so an outward ring loses
@@ -369,7 +369,7 @@
   box-sizing: border-box;
   border: none;
   border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-button-neutral-fill);
+  background: transparent;
   color: var(--dsw-alias-label-primary);
   font-size: 14px;
   font-weight: 400;
@@ -379,7 +379,7 @@
 }
 
 .newSession:hover {
-  background: var(--dsw-alias-button-neutral-hover);
+  background: transparent;
 }
 
 .collapsed .newSession {
@@ -393,7 +393,7 @@
 }
 
 .collapsed .newSession:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
 }
 
 .newSessionLabel {
@@ -464,7 +464,7 @@
 }
 
 .panelRow:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
 }
 
 .panelRow.panelActive {
@@ -536,7 +536,7 @@
 
 @media (hover: hover) {
   .panelUnpin { opacity: 0; }
-  .panelEntry:hover { background-color: var(--dsw-alias-interactive-bg-hover); }
+  .panelEntry:hover { background-color: transparent; }
   .panelEntry .panelRow:hover { background: transparent; }
   .panelUnpin:hover { color: var(--dsw-alias-label-primary); }
   .panelEntry:hover .panelUnpin,

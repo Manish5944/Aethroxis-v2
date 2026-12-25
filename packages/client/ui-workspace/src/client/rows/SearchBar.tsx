@@ -6,7 +6,7 @@
 import { useEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
 import {
-  IconCloseFillRegular, IconSearchOutlineRegular, ShortcutKeys, Tooltip,
+  IconCloseFillRegular, IconSearchOutlineRegular, Tooltip,
 } from '@aethroxis/client-ui-primitives'
 import type { SearchBarProps } from '../contract/slots.ts'
 import { OmniSearchModal } from '../search/OmniSearchModal.tsx'
@@ -180,11 +180,6 @@ export function SearchBar({
             clearSearch()
           }}
         />
-        {!searchExpanded && searchShortcut !== undefined && searchShortcut.keys.length > 0 && (
-          <span className={css.searchBarShortcut} aria-hidden="true">
-            <ShortcutKeys keys={searchShortcut.keys} />
-          </span>
-        )}
         {searchExpanded && (
           <button
             type="button"

@@ -56,6 +56,16 @@ const WEEKDAY_OPTIONS: { id: number; label: string }[] = [
   { id: 7, label: 'Sunday' },
 ]
 
+const MONTH_DAY_OPTIONS: number[] = Array.from({ length: 31 }, (_, i) => i + 1)
+
+function formatWeekdayList(days: readonly number[]): string {
+  const ordered = WEEKDAY_OPTIONS.filter(o => days.includes(o.id)).map(o => o.label)
+  if (ordered.length === 0) return 'Monday'
+  if (ordered.length === 1) return ordered[0]!
+  if (ordered.length === 2) return `${ordered[0]} and ${ordered[1]}`
+  return `${ordered.slice(0, -1).join(', ')}, and ${ordered[ordered.length - 1]}`
+}
+
 const CUSTOM_UNIT_OPTIONS: { id: CustomUnit; label: string }[] = [
   { id: 'minute', label: 'Minutes' },
   { id: 'hour', label: 'Hourly' },
@@ -164,14 +174,14 @@ export function ScheduleTaskView(
   const [minuteStr, setMinuteStr] = useState<string>('0')
   const [customSecond, setCustomSecond] = useState(0)
   const [secondStr, setSecondStr] = useState<string>('0')
-  const [customDay, setCustomDay] = useState(1) // Monday
+  const [customDays, setCustomDays] = useState<number[]>([1]) // Monday
   const [customDayDropdownOpen, setCustomDayDropdownOpen] = useState(false)
   const [customMonthDay, setCustomMonthDay] = useState(1)
-  const [monthDayStr, setMonthDayStr] = useState<string>('1')
+  const [customMonthDayDropdownOpen, setCustomMonthDayDropdownOpen] = useState(false)
   const [customYearMonth, setCustomYearMonth] = useState(1)
   const [customYearMonthDropdownOpen, setCustomYearMonthDropdownOpen] = useState(false)
   const [customYearDay, setCustomYearDay] = useState(1)
-  const [yearDayStr, setYearDayStr] = useState<string>('1')
+  const [customYearDayDropdownOpen, setCustomYearDayDropdownOpen] = useState(false)
 
   // Interval options
   const [intervalSeconds, setIntervalSeconds] = useState(() => (editingRecord?.kind === 'every' ? editingRecord.everySeconds : 3600))
@@ -221,19 +231,21 @@ export function ScheduleTaskView(
             setEveryStr(String(ev))
           } else if (dow !== '*') {
             setCustomUnit('week')
-            const parsedDow = parseInt(dow, 10)
-            setCustomDay(parsedDow === 0 ? 7 : (parsedDow || 1))
+            const parsedDays = dow
+              .split(',')
+              .map(part => parseInt(part.trim(), 10))
+              .filter(n => !isNaN(n))
+              .map(n => (n === 0 ? 7 : n))
+            setCustomDays(parsedDays.length > 0 ? [...new Set(parsedDays)].sort((a, b) => a - b) : [1])
           } else if (mon !== '*') {
             setCustomUnit('year')
             setCustomYearMonth(parseInt(mon, 10) || 1)
             const dVal = parseInt(dom, 10) || 1
-            setCustomYearDay(dVal)
-            setYearDayStr(String(dVal))
+            setCustomYearDay(Math.max(1, Math.min(31, dVal)))
           } else if (dom !== '*') {
             setCustomUnit('month')
             const dVal = parseInt(dom, 10) || 1
-            setCustomMonthDay(dVal)
-            setMonthDayStr(String(dVal))
+            setCustomMonthDay(Math.max(1, Math.min(31, dVal)))
             const ev = mon.startsWith('*/') ? parseInt(mon.slice(2), 10) || 1 : 1
             setCustomEvery(ev)
             setEveryStr(String(ev))
@@ -466,6 +478,8 @@ export function ScheduleTaskView(
       setCustomUnitDropdownOpen(false)
       setCustomDayDropdownOpen(false)
       setCustomYearMonthDropdownOpen(false)
+      setCustomYearDayDropdownOpen(false)
+      setCustomMonthDayDropdownOpen(false)
       setIntervalDropdownOpen(false)
       setProjectDropdownOpen(false)
       setModelMenuOpen(false)
@@ -586,15 +600,18 @@ export function ScheduleTaskView(
         request = {
           prompt: trimmed,
           title,
-          weekly: { time: timeStr, time_zone: timeZone, weekdays: [customDay] },
+          weekly: { time: timeStr, time_zone: timeZone, weekdays: [...customDays].sort((a, b) => a - b) },
           ...extraFields,
         }
       } else {
         // Build cron rule for day (every > 1), week (every > 1), month, year
         let expr: string
         if (customUnit === 'week') {
-          const cronWeekday = customDay === 7 ? 0 : customDay
-          expr = `${minute} ${hour24} * * ${cronWeekday}`
+          const cronWeekdays = [...customDays]
+            .sort((a, b) => a - b)
+            .map(d => (d === 7 ? 0 : d))
+            .join(',')
+          expr = `${minute} ${hour24} * * ${cronWeekdays}`
         } else if (customUnit === 'day') {
           expr = `${minute} ${hour24} */${customEvery} * *`
         } else if (customUnit === 'month') {
@@ -651,7 +668,7 @@ export function ScheduleTaskView(
   const selectedRepeatLabel = REPEAT_OPTIONS.find(o => o.id === repeatMode)?.label ?? 'Daily'
   const selectedWeeklyDayLabel = WEEKDAY_OPTIONS.find(o => o.id === weeklyDay)?.label ?? 'Monday'
   const selectedCustomUnitLabel = CUSTOM_UNIT_OPTIONS.find(o => o.id === customUnit)?.label ?? 'Hourly'
-  const selectedCustomDayLabel = WEEKDAY_OPTIONS.find(o => o.id === customDay)?.label ?? 'Monday'
+  const selectedCustomDayLabel = formatWeekdayList(customDays)
   const selectedCustomYearMonthLabel = MONTH_OPTIONS.find(o => o.id === customYearMonth)?.label ?? 'January'
   const selectedIntervalLabel = INTERVAL_OPTIONS.find(o => o.seconds === intervalSeconds)?.label ?? '1 hour'
 
@@ -978,18 +995,70 @@ export function ScheduleTaskView(
                     </button>
                     {customDayDropdownOpen && (
                       <div className={css.menuDropdown} onClick={(e) => { e.stopPropagation() }}>
-                        {WEEKDAY_OPTIONS.map(opt => (
+                        {WEEKDAY_OPTIONS.map((opt) => {
+                          const selected = customDays.includes(opt.id)
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              className={css.menuItem}
+                              onClick={() => {
+                                setCustomDays((prev) => {
+                                  if (prev.includes(opt.id)) {
+                                    if (prev.length === 1) return prev
+                                    return prev.filter(d => d !== opt.id)
+                                  }
+                                  return [...prev, opt.id].sort((a, b) => a - b)
+                                })
+                              }}
+                            >
+                              <span>{opt.label}</span>
+                              {selected && (
+                                <svg className={css.checkIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                  <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                              )}
+                            </button>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+                </div>
+              )}
+
+              {/* On days row (if unit is month) */}
+              {customUnit === 'month' && (
+                <div className={css.settingRow}>
+                  <span className={css.settingLabel}>On days</span>
+                  <div className={css.settingControl}>
+                    <button
+                      type="button"
+                      className={clsx(css.selectTrigger, customMonthDayDropdownOpen && css.selectTriggerActive)}
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        setCustomMonthDayDropdownOpen(!customMonthDayDropdownOpen)
+                      }}
+                    >
+                      <span>{customMonthDay}</span>
+                      <svg className={clsx(css.chevron, customMonthDayDropdownOpen && css.chevronRotated)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M6 9l6 6 6-6" />
+                      </svg>
+                    </button>
+                    {customMonthDayDropdownOpen && (
+                      <div className={clsx(css.menuDropdown, css.dayScrollList)} onClick={(e) => { e.stopPropagation() }}>
+                        {MONTH_DAY_OPTIONS.map(day => (
                           <button
-                            key={opt.id}
+                            key={day}
                             type="button"
                             className={css.menuItem}
                             onClick={() => {
-                              setCustomDay(opt.id)
-                              setCustomDayDropdownOpen(false)
+                              setCustomMonthDay(day)
+                              setCustomMonthDayDropdownOpen(false)
                             }}
                           >
-                            <span>{opt.label}</span>
-                            {customDay === opt.id && (
+                            <span>{day}</span>
+                            {customMonthDay === day && (
                               <svg className={css.checkIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
                                 <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
                               </svg>
@@ -998,39 +1067,6 @@ export function ScheduleTaskView(
                         ))}
                       </div>
                     )}
-                  </div>
-                </div>
-              )}
-
-              {/* On day row (if unit is month) */}
-              {customUnit === 'month' && (
-                <div className={css.settingRow}>
-                  <span className={css.settingLabel}>On day</span>
-                  <div className={css.settingControl}>
-                    <div className={css.stepperRow}>
-                      <input
-                        type="text"
-                        inputMode="numeric"
-                        pattern="[0-9]*"
-                        className={css.inlineNumberInput}
-                        style={{ width: `${Math.max(1, (monthDayStr || '1').length)}ch` }}
-                        value={monthDayStr}
-                        onChange={(e) => {
-                          const raw = e.target.value.replace(/\D/g, '')
-                          setMonthDayStr(raw)
-                          if (raw !== '') {
-                            const n = Math.max(1, Math.min(31, parseInt(raw, 10) || 1))
-                            setCustomMonthDay(n)
-                          }
-                        }}
-                        onBlur={() => {
-                          const n = parseInt(monthDayStr, 10)
-                          const clamped = isNaN(n) || n < 1 ? 1 : Math.min(31, n)
-                          setCustomMonthDay(clamped)
-                          setMonthDayStr(String(clamped))
-                        }}
-                      />
-                    </div>
                   </div>
                 </div>
               )}
@@ -1079,32 +1115,44 @@ export function ScheduleTaskView(
                     </div>
                   </div>
                   <div className={css.settingRow}>
-                    <span className={css.settingLabel}>On day</span>
+                    <span className={css.settingLabel}>On days</span>
                     <div className={css.settingControl}>
-                      <div className={css.stepperRow}>
-                        <input
-                          type="text"
-                          inputMode="numeric"
-                          pattern="[0-9]*"
-                          className={css.inlineNumberInput}
-                          style={{ width: `${Math.max(1, (yearDayStr || '1').length)}ch` }}
-                          value={yearDayStr}
-                          onChange={(e) => {
-                            const raw = e.target.value.replace(/\D/g, '')
-                            setYearDayStr(raw)
-                            if (raw !== '') {
-                              const n = Math.max(1, Math.min(31, parseInt(raw, 10) || 1))
-                              setCustomYearDay(n)
-                            }
-                          }}
-                          onBlur={() => {
-                            const n = parseInt(yearDayStr, 10)
-                            const clamped = isNaN(n) || n < 1 ? 1 : Math.min(31, n)
-                            setCustomYearDay(clamped)
-                            setYearDayStr(String(clamped))
-                          }}
-                        />
-                      </div>
+                      <button
+                        type="button"
+                        className={clsx(css.selectTrigger, customYearDayDropdownOpen && css.selectTriggerActive)}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          setCustomYearMonthDropdownOpen(false)
+                          setCustomYearDayDropdownOpen(!customYearDayDropdownOpen)
+                        }}
+                      >
+                        <span>{customYearDay}</span>
+                        <svg className={clsx(css.chevron, customYearDayDropdownOpen && css.chevronRotated)} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M6 9l6 6 6-6" />
+                        </svg>
+                      </button>
+                      {customYearDayDropdownOpen && (
+                        <div className={clsx(css.menuDropdown, css.dayScrollList)} onClick={(e) => { e.stopPropagation() }}>
+                          {MONTH_DAY_OPTIONS.map(day => (
+                            <button
+                              key={day}
+                              type="button"
+                              className={css.menuItem}
+                              onClick={() => {
+                                setCustomYearDay(day)
+                                setCustomYearDayDropdownOpen(false)
+                              }}
+                            >
+                              <span>{day}</span>
+                              {customYearDay === day && (
+                                <svg className={css.checkIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+                                  <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                              )}
+                            </button>
+                          ))}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </>

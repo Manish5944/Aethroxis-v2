@@ -257,7 +257,7 @@
   right: 0;
   min-width: 320px;
   max-width: 440px;
-  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-2));
+  background: #ffffff;
   border: 0;
   --dsw-elevation-stroke-color: var(--dsw-alias-border-l1);
   border-radius: var(--dsw-radius-md);
@@ -512,10 +512,10 @@
   right: 0;
   z-index: 50;
   min-width: 170px;
-  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-2));
-  border: 0.5px solid var(--dsw-alias-border-l2);
-  border-radius: var(--dsw-radius-md);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
   padding: 6px;
   display: flex;
   flex-direction: column;
@@ -559,8 +559,49 @@
 .checkIcon {
   width: 16px;
   height: 16px;
-  color: var(--dsw-alias-brand-primary-new-colorprimary-new-color, #4176e6);
+  color: #111111;
   flex-shrink: 0;
+}
+
+.dayScrollList {
+  top: auto;
+  bottom: calc(100% + 6px);
+  min-width: 150px;
+  max-height: 310px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.dayScrollList::-webkit-scrollbar {
+  width: 8px;
+}
+
+.dayScrollList::-webkit-scrollbar-thumb {
+  background: #111111;
+  border-radius: 999px;
+  border: 1.5px solid #ffffff;
+}
+
+.dayScrollList::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.dayScrollList::-webkit-scrollbar-button:single-button {
+  display: block;
+  height: 14px;
+  width: 8px;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 6px 6px;
+}
+
+.dayScrollList::-webkit-scrollbar-button:single-button:vertical:decrement {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' fill='%23111111'><path d='M4 0L8 6H0Z'/></svg>");
+}
+
+.dayScrollList::-webkit-scrollbar-button:single-button:vertical:increment {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 6' fill='%23999999'><path d='M4 6L0 0H8Z'/></svg>");
 }
 
 /* Inline numeric input without box/border or spinner buttons */
@@ -739,10 +780,10 @@
   right: 0;
   min-width: 250px;
   max-width: 320px;
-  background: var(--dsw-alias-bg-overlay, var(--dsw-alias-bg-layer-2));
-  border: 0.5px solid var(--dsw-alias-border-l2);
-  border-radius: var(--dsw-radius-lg);
-  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.2), 0 8px 10px -6px rgba(0, 0, 0, 0.1);
+  background: #ffffff;
+  border: 0.5px solid rgba(0, 0, 0, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12), 0 2px 6px rgba(0, 0, 0, 0.06);
   padding: 8px;
   z-index: 100;
   animation: pageFadeIn 0.12s ease-out;

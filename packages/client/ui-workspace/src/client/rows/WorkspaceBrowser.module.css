@@ -39,7 +39,7 @@
 }
 
 .iconButton:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
 }
 
 /* View-options dropdown card: labels are short, so a content-sized card reads
@@ -276,7 +276,7 @@
 }
 
 .searchButton:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
 }
 
 .searchExpanded .searchButton:hover {
@@ -324,7 +324,7 @@
 }
 
 .clearButton:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
 }
 
 /* Rail variant (own .rail class from the wide owner prop — the region never
@@ -371,7 +371,7 @@
 }
 
 .rail .searchButton:hover {
-  background: var(--dsw-alias-interactive-bg-hover);
+  background: transparent;
 }
 
 /* List seat: always mounted so the shell foot never moves. */
@@ -720,7 +720,7 @@
   box-sizing: border-box;
   border: none;
   border-radius: var(--dsw-radius-md);
-  background: var(--dsw-alias-button-neutral-fill);
+  background: transparent;
   color: var(--dsw-alias-label-primary);
   font-size: 14px;
   cursor: pointer;
@@ -731,7 +731,7 @@
 }
 
 .searchBar:hover {
-  background: var(--dsw-alias-button-neutral-hover);
+  background: transparent;
 }
 
 .searchBarExpanded {

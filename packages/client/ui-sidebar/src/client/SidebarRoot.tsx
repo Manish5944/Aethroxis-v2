@@ -20,7 +20,7 @@ import { useCallback, useEffect, useId, useRef, useState } from 'react'
 import clsx from 'clsx'
 import {
   focusWithoutRing, IconNewChatOutlineRegular, IconPanelLeftOutlineRegular,
-  IconPinFillRegular, isDarwinDesktop, Menu, ShortcutKeys, Tooltip,
+  IconPinFillRegular, isDarwinDesktop, Menu, Tooltip,
 } from '@aethroxis/client-ui-primitives'
 import type { InjectFace, PropsRenderFactories, PropsRenderSlots, PropsRuntime } from '@aethroxis/client-ui-slots'
 import type { MainPanelId } from '@aethroxis/client-ui-layout/client'
@@ -29,6 +29,7 @@ import type {
   SidebarSectionOwnerProps,
 } from './contract/slots.ts'
 import { FIXED_PANEL_ID } from './panel-pins.ts'
+import { SystemSwitcherHeader } from './SystemSwitcherHeader.tsx'
 import css from './SidebarRoot.module.css'
 
 /** Wide-content unmount delay; matches the 150ms wide-content fade-out. */
@@ -174,14 +175,7 @@ const ArrowLeftIcon = ({ size = 16, className }: { size?: number; className?: st
     aria-hidden="true"
   >
     <path
-      d="M12.5 8H3.5"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M7 4.5L3.5 8L7 11.5"
+      d="M10 3.5L5.5 8L10 12.5"
       stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
@@ -201,14 +195,7 @@ const ArrowRightIcon = ({ size = 16, className }: { size?: number; className?: s
     aria-hidden="true"
   >
     <path
-      d="M3.5 8H12.5"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-    />
-    <path
-      d="M9 4.5L12.5 8L9 11.5"
+      d="M6 3.5L10.5 8L6 12.5"
       stroke="currentColor"
       strokeWidth="1.5"
       strokeLinecap="round"
@@ -523,6 +510,9 @@ export function SidebarRoot({
         </div>
       )}
 
+      {/* Aethroxis / CyberCore switcher header with notifications bell and search trigger. */}
+      {!isSettings && wide && <SystemSwitcherHeader />}
+
       {/* The label fades before the hover/focus shortcut, including on translucent backgrounds. */}
       {(!isSettings && (windowsTitlebar ? wide : true)) && (
         <Tooltip label={t('session.new.label')} shortcutKeys={newShortcut?.keys} delayMs={500} side={captionTooltipSide} disabled={wide}>
@@ -542,9 +532,6 @@ export function SidebarRoot({
               {<IconNewChatOutlineRegular size={20} />}
               {wide && <span className={clsx(css.newSessionLabel, css.wide)}>{t('session.new')}</span>}
             </span></span>
-            {wide && newShortcut !== undefined && newShortcut.keys.length > 0 && <span className={css.newSessionShortcut} aria-hidden="true">
-              <ShortcutKeys keys={newShortcut.keys} />
-            </span>}
           </button>
         </Tooltip>
       )}
@@ -574,10 +561,12 @@ export function SidebarRoot({
         </div>
       ) : (
         <>
-          {renderSlot('sidebar.search', {
-            wide,
-            expandSidebar: () => { if (collapsed) toggleSidebar() },
-          })}
+          <div style={{ display: 'none' }} aria-hidden="true">
+            {renderSlot('sidebar.search', {
+              wide: false,
+              expandSidebar: () => { if (collapsed) toggleSidebar() },
+            })}
+          </div>
 
           {panels.length > 0 && (
             <nav className={css.panelList} aria-label={t('panels.label')}>
