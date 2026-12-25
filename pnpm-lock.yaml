@@ -6960,6 +6960,15 @@ importers:
         specifier: workspace:*
         version: link:../../bundle/web-app
 
+  packages/context/progress-updates:
+    devDependencies:
+      '@aethroxis/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
+      '@aethroxis/system-prompt':
+        specifier: workspace:*
+        version: link:../../core/system-prompt
+
   packages/context/session-reference:
     dependencies:
       '@aethroxis/brand':
@@ -10094,6 +10103,12 @@ importers:
       '@aethroxis/llm':
         specifier: workspace:*
         version: link:../../llm/llm
+
+  packages/fs/fs-patch:
+    devDependencies:
+      '@aethroxis/cordis':
+        specifier: workspace:~
+        version: link:../../../vendor/cordis
 
   packages/fs/fs-sandbox:
     devDependencies:
