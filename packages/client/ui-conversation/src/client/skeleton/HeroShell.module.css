@@ -58,6 +58,26 @@
   min-width: 0;
 }
 
+.workspaceLink {
+  padding: 0 0 1px;
+  border: none;
+  border-bottom: 1.5px dotted var(--dsw-alias-label-secondary);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  line-height: inherit;
+  cursor: pointer;
+}
+
+.workspaceLink:hover {
+  color: var(--dsw-alias-label-primary);
+  border-bottom-color: var(--dsw-alias-label-primary);
+}
+
+.questionMark {
+  margin-left: -6px;
+}
+
 .previewBadge {
   align-self: flex-start;
   margin-top: 2px;

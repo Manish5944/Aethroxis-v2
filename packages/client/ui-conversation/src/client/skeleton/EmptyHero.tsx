@@ -64,6 +64,10 @@ export interface HeroShellProps {
   t: HeroTranslate
   /** Authorized renderer for the hero brand-mark slot. */
   renderSlot: ConversationContentProps['renderSlot']
+  /** Active workspace title rendered inline as a clickable picker trigger. */
+  workspaceLabel?: string | undefined
+  /** Opens the workspace picker when the inline workspace name is clicked. */
+  onOpenWorkspacePicker?: (() => void) | undefined
   /** Overlay content after the stack (modals). */
   children?: ReactNode
 }
@@ -113,7 +117,6 @@ export function HeroShell({ t, renderSlot, children }: HeroShellProps) {
           </span>
           <span className={css.titleGroup}>
             <span>{t('hero.headline')}</span>
-            <span className={css.previewBadge}>{t('hero.preview')}</span>
           </span>
         </div>
       </div>

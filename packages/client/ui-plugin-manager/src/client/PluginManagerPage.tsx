@@ -80,6 +80,7 @@ export type PluginManagerPageProps =
   >
   & InjectFace<PluginManagerFace & {
     initialSettingsView?: boolean
+    toolsOnly?: boolean
     pickLocalDirectory?: () => Promise<string | null>
   }>
   & PropsStore<ReturnType<typeof createNavigationStore>>
@@ -2038,6 +2039,60 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
     )
   })
 
+  if (props.toolsOnly && view.kind === 'list') {
+    return (
+      <section className={`${css.page} ${css.inSettings}`} data-browser-plugins-page aria-busy={state.status === 'loading' || refreshing}>
+        <div className={css.settingsView}>
+          <div className={css.settingsHeader}>
+            <div className={css.settingsHeaderLeft}>
+              <h2 className={css.settingsTitle}>{t('browserPlugins')}</h2>
+              <p className={css.settingsSubtitle}>{t('browserPluginsIntro')}</p>
+            </div>
+            <div className={css.toolbar}>
+              <div className={css.headerSearchWrap}>
+                <IconSearchOutlineRegular className={css.headerSearchIcon} size={15} aria-hidden="true" />
+                <input
+                  type="search"
+                  className={css.headerSearchInput}
+                  placeholder={t('searchPlugins')}
+                  value={searchQuery}
+                  onChange={(e) => { setSearchQuery(e.target.value) }}
+                  aria-label={t('searchPlugins')}
+                />
+              </div>
+              <Tooltip label={t('refresh')} delayMs={500} focusDelayMs={500} side="bottom" portal disabled={!loaded || refreshing}>
+                <button
+                  type="button"
+                  className={css.iconButton}
+                  aria-label={t('refresh')}
+                  aria-busy={refreshing}
+                  disabled={!loaded || refreshing}
+                  onClick={() => {
+                    props.refresh()
+                    platforms.refreshCommunityVersions(true)
+                  }}
+                >
+                  <span className={css.iconWrap} aria-hidden="true">
+                    {refreshing ? <StateDot state="ongoing" size={17} /> : <IconSyncRefresh size={17} />}
+                  </span>
+                </button>
+              </Tooltip>
+            </div>
+          </div>
+          {allToolCards.length > 0 ? (
+            <div className={css.platformCategorySection} data-browser-plugins-tools-section style={{ marginTop: 16 }}>
+              <ul className={css.toolsCardsGrid} data-browser-plugins-tools-grid>
+                {allToolCards}
+              </ul>
+            </div>
+          ) : (
+            <p className={css.empty}>{t('empty')}</p>
+          )}
+        </div>
+      </section>
+    )
+  }
+
   return (
     <section className={`${css.page} ${props.initialSettingsView ? css.inSettings : ''}`} data-plugin-panel aria-busy={state.status === 'loading' || refreshing}>
       {showsMainList
@@ -2766,40 +2821,8 @@ export function PluginManagerPage(props: PluginManagerPageProps): ReactNode {
                   <PlatformCatalogSections
                     platforms={platforms}
                     searchQuery={searchQuery}
-                    hideEmpty={allToolCards.length > 0}
                     t={t}
                     onOpenPlatform={(id) => { setView({ kind: 'platform', id, from: 'public' }) }}
-                    leadingSearchSection={searchQuery && allToolCards.length > 0 ? (
-                      <div className={css.platformCategorySection} data-plugins-tools-section>
-                        <div className={css.platformCategoryHead}>
-                          <h3 className={css.platformCategoryTitle}>{t('toolsHeading')}</h3>
-                        </div>
-                        <ul className={css.toolsCardsGrid} data-plugins-tools-grid>
-                          {allToolCards}
-                        </ul>
-                      </div>
-                    ) : undefined}
-                    leadingCategorySection={!searchQuery && allToolCards.length > 0 ? (
-                      <div className={css.platformCategorySection} data-plugins-tools-section>
-                        <button
-                          type="button"
-                          className={css.platformCategoryHead}
-                          onClick={() => { platforms.toggleCategory('__tools__') }}
-                          aria-expanded={allToolCards.length <= 6 || !!platforms.expandedCategories['__tools__']}
-                        >
-                          <h3 className={css.platformCategoryTitle}>{t('toolsHeading')}</h3>
-                          {allToolCards.length > 6 && (
-                            <IconChevronRightOutlineRegular
-                              className={`${css.platformCategoryChevron}${platforms.expandedCategories['__tools__'] ? ` ${css.platformCategoryChevronExpanded}` : ''}`}
-                              aria-hidden="true"
-                            />
-                          )}
-                        </button>
-                        <ul className={css.toolsCardsGrid} data-plugins-tools-grid>
-                          {platforms.expandedCategories['__tools__'] ? allToolCards : allToolCards.slice(0, 6)}
-                        </ul>
-                      </div>
-                    ) : undefined}
                   />
                 </>
               )}
@@ -2907,6 +2930,7 @@ export type PluginManagerSectionProps =
   & PropsLocale<'pluginManager'>
   & InjectFace<PluginManagerFace & {
     initialSettingsView?: boolean
+    toolsOnly?: boolean
     pickLocalDirectory?: () => Promise<string | null>
     onBrowseDirectory?: () => void
     renderAddActions?: (owner: { onDismiss: () => void }) => ReactNode

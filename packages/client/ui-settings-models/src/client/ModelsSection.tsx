@@ -21,13 +21,15 @@
  * post-apply reload.
  */
 
-import { useId, useState } from 'react'
+import { useId, useState, useSyncExternalStore } from 'react'
 import type { ReactNode } from 'react'
 import { Button, IconPlusOutlineRegular, Modal, SegmentedControl } from '@aethroxis/client-ui-primitives'
 import type { InjectFace, PropsRenderSlots } from '@aethroxis/client-ui-slots'
 import type { LlmNativeAuth, SettingsNamespaceView } from '@aethroxis/api-remotes/client'
 // Type-only: pulls this package's SlotMap merge (the two Models child slots).
 import type {} from './slot-contract.ts'
+import { AiPlanSection } from './AiPlanSection.tsx'
+import type { AiPlanStore } from './ai-plan-store.ts'
 import { CustomProviderCard } from './CustomProviderCard.tsx'
 import { deriveKeyRef, protocolChoices, providerUsable, reasoningLevelChoices } from './store.ts'
 import type { ModelsSettingsStore, ProviderRow } from './store.ts'
@@ -41,6 +43,8 @@ import styles from './ModelsSection.module.css'
 export interface ModelsSectionInjected {
   /** The page store (loaded on mount, refreshed on pushed invalidations). */
   controller: ModelsSettingsStore
+  /** Optional AI Plan store rendered at the top of the Models page. */
+  aiPlanController?: AiPlanStore | undefined
   hooks: {
     /** Page snapshot bound by the UI renderer as useSnapshot. */
     snapshot: ModelsSettingsStore['store']
@@ -236,16 +240,26 @@ export function providerCopy(template: string, target: ProviderIdentity): string
  * @returns the section, or null while the shell has not injected yet.
  */
 export function ModelsSection(props: ModelsSectionProps): ReactNode {
-  const { controller, useSnapshot, operations, schema, t, renderSlot } = props
+  const { controller, aiPlanController, useSnapshot, operations, schema, t, renderSlot } = props
   if (
     controller === undefined || useSnapshot === undefined || operations === undefined
     || schema === undefined || t === undefined
   ) return null
-  return <Loaded injected={{ controller, useSnapshot, operations, schema, t }} renderSlot={renderSlot} />
+  return <Loaded injected={{ controller, aiPlanController, useSnapshot, operations, schema, t }} renderSlot={renderSlot} />
+}
+
+function EmbeddedAiPlan({ controller, t }: { controller: AiPlanStore; t: ModelsSectionInjected['t'] }): ReactNode {
+  const useAiPlanSnapshot = <S,>(select: (value: ReturnType<AiPlanStore['store']['getSnapshot']>) => S): S =>
+    useSyncExternalStore(
+      controller.store.subscribe,
+      () => select(controller.store.getSnapshot()),
+      () => select(controller.store.getSnapshot()),
+    )
+  return <AiPlanSection controller={controller} useSnapshot={useAiPlanSnapshot} t={t} />
 }
 
 function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderSlot: ModelsRenderSlot }): ReactNode {
-  const { controller, operations, schema, t } = injected
+  const { controller, aiPlanController, operations, schema, t } = injected
   const snapshot = injected.useSnapshot(value => value)
   const state = { ...snapshot, rows: snapshot.rows.map(row => row.entry.provider === 'deepseek-account'
     ? { ...row, entry: { ...row.entry, displayName: t('deepSeekAccount') } } : row) }
@@ -412,6 +426,11 @@ function Loaded({ injected, renderSlot }: { injected: ModelsSectionFace; renderS
 
   return (
     <div className={styles['section']}>
+      {aiPlanController !== undefined && (
+        <div style={{ marginBottom: 28 }}>
+          <EmbeddedAiPlan controller={aiPlanController} t={t} />
+        </div>
+      )}
       <h2 className={styles['title']}>{t('title')}</h2>
       <p className={styles['intro']}>{t('intro')}</p>
       {!state.writable && state.status === 'ready' ? <p className={styles['notice']}>{t('readOnly')}</p> : null}

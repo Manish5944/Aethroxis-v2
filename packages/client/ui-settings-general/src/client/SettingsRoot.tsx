@@ -41,6 +41,16 @@ function navIcon(id: string) {
   if (id === 'plugins') return <IconPluginPinwheelOutlineMedium className={css.navIcon} size={20} />
   if (id === 'archived-sessions') return <IconArchiveOutlineMedium className={css.navIcon} size={20} />
   if (id === 'shortcuts') return <IconKeyboardOutlineMedium className={css.navIcon} size={20} />
+  if (id === 'browser-plugins') {
+    return (
+      <svg className={css.navIcon} width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <circle cx="10" cy="10" r="7.25" stroke="currentColor" strokeWidth="1.4" />
+        <ellipse cx="10" cy="10" rx="3.4" ry="7.25" stroke="currentColor" strokeWidth="1.3" />
+        <path d="M3.2 7.5H16.8M3.2 12.5H16.8" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  if (id === 'channels') return <IconMobilePhone className={css.navIcon} size={20} />
   if (id === 'plugin-manager') return <IconPluginPinwheelOutlineMedium className={css.navIcon} size={20} />
   return <IconSettingsOutlineMedium className={css.navIcon} size={20} />
 }
@@ -219,8 +229,8 @@ function SidebarSettingsNav({
  */
 export function SettingsRoot(props: SettingsRootComponentProps) {
   const {
-    wide, inSettings, onBack, onOpenSettings, onOpenChannels,
-    channelsActive, reconnect, useConnectionState, useSections,
+    wide, inSettings, onBack, onOpenSettings,
+    reconnect, useConnectionState, useSections,
     useOnboardingSteps, useSessions, renderSlot, t,
     useDesktopUpdate, openDesktopUpdate, useStore, actions, useShortcuts,
   } = props
@@ -352,17 +362,6 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
           {renderSlot('settings.trigger', { wide })}
         </button>
       </Tooltip> })}
-      {onOpenChannels && (
-        <button
-          type="button"
-          className={clsx(css.mobileButton, channelsActive && css.mobileButtonActive, !wide && css.mobileButtonRail)}
-          aria-label={t('channels.title')}
-          aria-pressed={channelsActive}
-          onClick={onOpenChannels}
-        >
-          <IconMobilePhone size={22} />
-        </button>
-      )}
       <ConnectionIndicator
         state={wide && desktopUpdate.presentation?.phase !== 'installing' ? connectionIndicator : undefined}
         disconnectedLabel={t('connection.error')}
@@ -396,7 +395,7 @@ export function SettingsRoot(props: SettingsRootComponentProps) {
         {portalTarget && createPortal(
           <div className={css.mainScrollArea}>
             <div className={css.mainContentInner}>
-              {active !== 'general' && active !== 'appearance' && active !== 'models' && active !== 'shortcuts' && active !== 'archived-sessions' && active !== 'plugin-manager' && (
+              {active !== 'general' && active !== 'appearance' && active !== 'models' && active !== 'shortcuts' && active !== 'archived-sessions' && active !== 'plugin-manager' && active !== 'browser-plugins' && active !== 'channels' && (
                 <div className={css.mainContentHeader}>
                   <div className={css.mainContentActions}>
                     {renderSlot('settings.action', {})}

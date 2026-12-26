@@ -18,8 +18,6 @@ import type {} from '@aethroxis/client-ui-renderer/client'
 import type {} from '@aethroxis/api-remotes/client'
 import { ModelsSection } from './ModelsSection.tsx'
 import type { ModelsSectionInjected } from './ModelsSection.tsx'
-import { AiPlanSection } from './AiPlanSection.tsx'
-import type { AiPlanSectionInjected } from './AiPlanSection.tsx'
 import { AiPlanStore } from './ai-plan-store.ts'
 import { DeepSeekOnboardingDialog } from './DeepSeekOnboardingDialog.tsx'
 import type { DeepSeekOnboardingInjected } from './DeepSeekOnboardingDialog.tsx'
@@ -100,14 +98,10 @@ export function apply(ctx: ClientContext): void {
   const t = ctx.locale.bind(NS) as ModelsSectionInjected['t']
   const injected = (): ModelsSectionInjected => ({
     controller,
+    aiPlanController,
     hooks: { snapshot: controller.store },
     operations,
     schema,
-    t,
-  })
-  const aiPlanInjected = (): AiPlanSectionInjected => ({
-    controller: aiPlanController,
-    hooks: { snapshot: aiPlanController.store },
     t,
   })
   const deepSeekOnboardingInjected = (): DeepSeekOnboardingInjected => ({
@@ -163,13 +157,6 @@ export function apply(ctx: ClientContext): void {
       'settings.models.footer': { kind: 'list', scope: 'root' },
     },
   }, ModelsSection))
-  ctx.slots.inject('settings.section', () => ctx.slots.register({
-    name: 'settings.section',
-    id: 'ai-plan',
-    order: 12,
-    label: () => t('aiPlanNav'),
-    inject: aiPlanInjected,
-  }, AiPlanSection))
   if (!('dshDesktop' in globalThis)) ctx.slots.inject('settings.onboarding', () => ctx.slots.register({
     name: 'settings.onboarding',
     id: 'welcome-notice',

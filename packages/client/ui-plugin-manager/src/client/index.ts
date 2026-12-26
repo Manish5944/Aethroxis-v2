@@ -258,6 +258,39 @@ export function apply(ctx: ClientContext): void {
   }
 
   ctx.slots.inject('settings.section', function* () {
+    const browserPluginsHandle = createNavigationStore()
+    const browserPluginsInstance = browserPluginsHandle.create()
+    const browserPluginsStore: typeof browserPluginsHandle = { ...browserPluginsHandle, create: () => browserPluginsInstance }
+    yield ctx.slots.register({
+      name: 'settings.section',
+      id: 'browser-plugins',
+      order: 34,
+      label: () => t('browserPlugins'),
+      locale: NS,
+      store: browserPluginsStore,
+      inject: () => ({
+        ...face,
+        platformIntegrations: platformIntegrationsFace,
+        platformIntegrationsSource,
+        initialSettingsView: true,
+        toolsOnly: true,
+        pickLocalDirectory: () => pickLocalDirectory(ctx),
+        onBrowseDirectory: () => {
+          ctx.layout.selectPanel(PANEL_ID)
+        },
+        renderAddActions: (owner: { onDismiss: () => void }) => h(AddActionsWrapper, {
+          slots: ctx.slots,
+          locale: ctx.locale,
+          onDismiss: owner.onDismiss,
+          closeSettings: () => {
+            if (ctx.layout.panelInfo.getSnapshot().activePanelId === 'settings') {
+              ctx.layout.selectPanel(null)
+            }
+          },
+        }),
+      }),
+    }, PluginManagerSection)
+
     const handle = createNavigationStore()
     const instance = handle.create()
     const store: typeof handle = { ...handle, create: () => instance }

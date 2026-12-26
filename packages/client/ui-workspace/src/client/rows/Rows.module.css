@@ -13,7 +13,7 @@
 
 .projectRow:hover,
 .sessionRow:hover {
-  background: transparent;
+  background: var(--dsw-alias-interactive-bg-hover);
 }
 
 .sessionRow.selected {
@@ -37,7 +37,7 @@
 }
 
 .searchResultRow:hover {
-  background: transparent;
+  background: var(--dsw-alias-interactive-bg-hover);
 }
 
 .searchResultRow.selected {
